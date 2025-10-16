@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Hash Rate Monitoring Help</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .method { margin-bottom: 30px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .method h3 { color: #333; margin-top: 0; }
+        .param { margin: 10px 0; }
+        .param dt { font-weight: bold; color: #555; }
+        .param dd { margin-left: 20px; color: #666; }
+        .example { background: #f5f5f5; padding: 10px; border-radius: 3px; margin: 10px 0; }
+        .status { color: #007acc; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Hash Rate Monitoring Node</h1>
+    <p>Monitor and debug hash rate performance with configurable targets and detailed metrics.</p>
+
+    <div class="method">
+        <h3>initializeHashRateMonitoring</h3>
+        <p>Initialize the hash rate monitoring system with target rate and debug options.</p>
+        <div class="param">
+            <dt>targetRate</dt>
+            <dd>The target hash rate in hashes per second (default: 50000)</dd>
+        </div>
+        <div class="param">
+            <dt>debugMode</dt>
+            <dd>Enable debug logging for detailed hash rate tracking (default: false)</dd>
+        </div>
+        <div class="example">
+            <strong>Example payload:</strong><br>
+            <code>{
+  "targetRate": 50000,
+  "debugMode": true
+}</code>
+        </div>
+    </div>
+
+    <div class="method">
+        <h3>getHashRateMetrics</h3>
+        <p>Retrieve current hash rate performance metrics and recommendations.</p>
+        <div class="param">
+            <dt>Returns:</dt>
+            <dd>
+                <ul>
+                    <li>currentRate: Current hash rate in H/s</li>
+                    <li>targetRate: Target hash rate in H/s</li>
+                    <li>efficiency: Performance efficiency as percentage</li>
+                    <li>hashCount: Total number of hashes performed</li>
+                    <li>elapsedTime: Time elapsed since initialization (ms)</li>
+                    <li>recommendations: Performance improvement suggestions</li>
+                    <li>targetAchieved: Boolean indicating if target rate is met</li>
+                </ul>
+            </dd>
+        </div>
+        <div class="example">
+            <strong>Example response:</strong><br>
+            <code>{
+  "currentRate": 52000,
+  "targetRate": 50000,
+  "efficiency": 104.0,
+  "hashCount": 1000,
+  "elapsedTime": 19230,
+  "targetAchieved": true,
+  "recommendations": ["Target rate achieved! Excellent performance."]
+}</code>
+        </div>
+    </div>
+
+    <div class="method">
+        <h3>simulateHashOperations</h3>
+        <p>Simulate hash operations for testing and benchmarking purposes.</p>
+        <div class="param">
+            <dt>iterations</dt>
+            <dd>Number of hash operations to perform (default: 1000)</dd>
+        </div>
+        <div class="param">
+            <dt>data</dt>
+            <dd>Base data string for hashing (default: "test-data-for-hashing")</dd>
+        </div>
+        <div class="example">
+            <strong>Example payload:</strong><br>
+            <code>{
+  "iterations": 5000,
+  "data": "my-test-data"
+}</code>
+        </div>
+    </div>
+
+    <div class="method">
+        <h3>resetHashRateMonitoring</h3>
+        <p>Reset all hash rate monitoring data and counters.</p>
+        <div class="param">
+            <dt>Returns:</dt>
+            <dd>Confirmation message and timestamp</dd>
+        </div>
+    </div>
+
+    <div class="method">
+        <h3>toggleHashRateDebug</h3>
+        <p>Enable or disable debug logging for hash rate operations.</p>
+        <div class="param">
+            <dt>enable</dt>
+            <dd>Boolean to enable (true) or disable (false) debug mode (default: true)</dd>
+        </div>
+        <div class="example">
+            <strong>Example payload:</strong><br>
+            <code>{
+  "enable": true
+}</code>
+        </div>
+    </div>
+
+    <div class="method">
+        <h3>Node Status Indicators</h3>
+        <p>The node provides visual feedback through status indicators:</p>
+        <div class="param">
+            <dt class="status">Blue dot</dt>
+            <dd>Initialization, simulation in progress, or debug mode active</dd>
+        </div>
+        <div class="param">
+            <dt class="status">Green dot</dt>
+            <dd>Target hash rate achieved or operation completed successfully</dd>
+        </div>
+        <div class="param">
+            <dt class="status">Yellow dot</dt>
+            <dd>Below target rate but monitoring active</dd>
+        </div>
+        <div class="param">
+            <dt class="status">Red ring</dt>
+            <dd>Error condition or monitoring not initialized</dd>
+        </div>
+    </div>
+
+    <div class="method">
+        <h3>Debug Features</h3>
+        <p>When debug mode is enabled, detailed logging provides:</p>
+        <ul>
+            <li>Real-time hash rate calculations</li>
+            <li>Individual hash operation tracking</li>
+            <li>Performance trend analysis</li>
+            <li>Bottleneck identification</li>
+        </ul>
+    </div>
+</body>
+</html>

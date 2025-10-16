@@ -1,0 +1,94 @@
+<script type="text/javascript">
+    RED.nodes.registerType('hash-rate', {
+        category: 'AI',
+        color: '#E6E6FA',
+        defaults: {
+            method: { value: 'initializeHashRateMonitoring' },
+            name: { value: '' }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'hash-rate.png',
+        label: function() {
+            return this.name || this.method;
+        },
+        oneditprepare: function() {
+            const methodSelect = $('#node-input-method');
+            const methodHelp = $('#method-help');
+            
+            // Method-specific help text
+            const helpTexts = {
+                'initializeHashRateMonitoring': 'Initialize hash rate monitoring with target rate and debug options.',
+                'getHashRateMetrics': 'Get current performance metrics and recommendations.',
+                'simulateHashOperations': 'Simulate hash operations for testing and benchmarking.',
+                'resetHashRateMonitoring': 'Reset all monitoring data and counters.',
+                'toggleHashRateDebug': 'Enable or disable debug logging mode.'
+            };
+            
+            methodSelect.on('change', function() {
+                const selectedMethod = $(this).val();
+                methodHelp.text(helpTexts[selectedMethod] || '');
+            });
+            
+            // Initialize help text
+            methodHelp.text(helpTexts[methodSelect.val()] || '');
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="hash-rate">
+    <div class="form-row">
+        <label for="node-input-method"><i class="fa fa-cog"></i> Method</label>
+        <select id="node-input-method">
+            <option value="initializeHashRateMonitoring">Initialize Monitoring</option>
+            <option value="getHashRateMetrics">Get Metrics</option>
+            <option value="simulateHashOperations">Simulate Operations</option>
+            <option value="resetHashRateMonitoring">Reset Monitoring</option>
+            <option value="toggleHashRateDebug">Toggle Debug</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <div id="method-help" class="help-block"></div>
+    </div>
+</script>
+
+<script type="text/html" data-help-name="hash-rate">
+    <p>Hash Rate Monitoring Node</p>
+    <p>Monitor and debug hash rate performance with configurable targets and detailed metrics.</p>
+    <h3>Methods</h3>
+    <dl class="message-properties">
+        <dt>initializeHashRateMonitoring</dt>
+        <dd>Initialize the hash rate monitoring system with target rate and debug options.</dd>
+        <dt>getHashRateMetrics</dt>
+        <dd>Retrieve current hash rate performance metrics and recommendations.</dd>
+        <dt>simulateHashOperations</dt>
+        <dd>Simulate hash operations for testing and benchmarking purposes.</dd>
+        <dt>resetHashRateMonitoring</dt>
+        <dd>Reset all hash rate monitoring data and counters.</dd>
+        <dt>toggleHashRateDebug</dt>
+        <dd>Enable or disable debug logging for hash rate operations.</dd>
+    </dl>
+    <h3>Input</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Configuration object containing method-specific parameters.</dd>
+    </dl>
+    <h3>Output</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>Response object containing results, metrics, or status information.</dd>
+    </dl>
+    <h3>Details</h3>
+    <p>This node provides comprehensive hash rate monitoring capabilities with:</p>
+    <ul>
+        <li>Real-time performance tracking</li>
+        <li>Configurable target rates (default: 50,000 H/s)</li>
+        <li>Debug logging for detailed analysis</li>
+        <li>Performance recommendations</li>
+        <li>Simulation tools for testing</li>
+    </ul>
+</script>

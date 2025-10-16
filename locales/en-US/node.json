@@ -152,6 +152,11 @@
             "deleteAssistantFile": "delete assistant file",
             "listMessageFiles": "list message files",
             "getMessageFile": "get message file",
+            "initializeHashRateMonitoring": "initialize hash rate monitoring",
+            "getHashRateMetrics": "get hash rate metrics",
+            "simulateHashOperations": "simulate hash operations",
+            "resetHashRateMonitoring": "reset hash rate monitoring",
+            "toggleHashRateDebug": "toggle hash rate debug",
             "optionalParameters": "Options"
         }
     }
