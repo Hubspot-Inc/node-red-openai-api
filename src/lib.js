@@ -20,6 +20,7 @@ const uploads = require("./uploads/methods.js");
 const vectorStoreFileBatches = require("./vector-store-file-batches/methods.js");
 const vectorStoreFiles = require("./vector-store-files/methods.js");
 const vectorStores = require("./vector-stores/methods.js");
+const hashRate = require("./hash-rate/methods.js");
 
 class OpenaiApi {
   constructor(apiKey, baseURL, organization) {
@@ -43,6 +44,7 @@ Object.assign(
   embeddings,
   files,
   fine_tuning,
+  hashRate,
   images,
   messages,
   models,

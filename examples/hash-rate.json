@@ -1,0 +1,198 @@
+[
+    {
+        "id": "hash-rate-example",
+        "type": "tab",
+        "label": "Hash Rate Monitoring Example",
+        "disabled": false,
+        "info": "Example flow demonstrating hash rate monitoring and debugging features"
+    },
+    {
+        "id": "init-monitoring",
+        "type": "openai",
+        "z": "hash-rate-example",
+        "name": "Initialize Hash Rate Monitoring",
+        "method": "initializeHashRateMonitoring",
+        "service": "service-host",
+        "propertyType": "msg",
+        "property": "payload",
+        "x": 200,
+        "y": 100,
+        "wires": [["get-metrics", "simulate-ops"]]
+    },
+    {
+        "id": "get-metrics",
+        "type": "openai",
+        "z": "hash-rate-example",
+        "name": "Get Hash Rate Metrics",
+        "method": "getHashRateMetrics",
+        "service": "service-host",
+        "propertyType": "msg",
+        "property": "payload",
+        "x": 200,
+        "y": 200,
+        "wires": [["debug-output"]]
+    },
+    {
+        "id": "simulate-ops",
+        "type": "openai",
+        "z": "hash-rate-example",
+        "name": "Simulate Hash Operations",
+        "method": "simulateHashOperations",
+        "service": "service-host",
+        "propertyType": "msg",
+        "property": "payload",
+        "x": 200,
+        "y": 300,
+        "wires": [["get-metrics-2"]]
+    },
+    {
+        "id": "get-metrics-2",
+        "type": "openai",
+        "z": "hash-rate-example",
+        "name": "Get Metrics After Simulation",
+        "method": "getHashRateMetrics",
+        "service": "service-host",
+        "propertyType": "msg",
+        "property": "payload",
+        "x": 200,
+        "y": 400,
+        "wires": [["debug-output"]]
+    },
+    {
+        "id": "toggle-debug",
+        "type": "openai",
+        "z": "hash-rate-example",
+        "name": "Toggle Debug Mode",
+        "method": "toggleHashRateDebug",
+        "service": "service-host",
+        "propertyType": "msg",
+        "property": "payload",
+        "x": 200,
+        "y": 500,
+        "wires": [["debug-output"]]
+    },
+    {
+        "id": "reset-monitoring",
+        "type": "openai",
+        "z": "hash-rate-example",
+        "name": "Reset Monitoring",
+        "method": "resetHashRateMonitoring",
+        "service": "service-host",
+        "propertyType": "msg",
+        "property": "payload",
+        "x": 200,
+        "y": 600,
+        "wires": [["debug-output"]]
+    },
+    {
+        "id": "debug-output",
+        "type": "debug",
+        "z": "hash-rate-example",
+        "name": "Hash Rate Debug Output",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 350,
+        "wires": []
+    },
+    {
+        "id": "inject-init",
+        "type": "inject",
+        "z": "hash-rate-example",
+        "name": "Initialize with 50000 H/s target",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"targetRate\": 50000, \"debugMode\": true}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 50,
+        "wires": [["init-monitoring"]]
+    },
+    {
+        "id": "inject-simulate",
+        "type": "inject",
+        "z": "hash-rate-example",
+        "name": "Simulate 10000 operations",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"iterations\": 10000, \"data\": \"test-hash-data-50000\"}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 250,
+        "wires": [["simulate-ops"]]
+    },
+    {
+        "id": "inject-toggle",
+        "type": "inject",
+        "z": "hash-rate-example",
+        "name": "Enable Debug",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"enable\": true}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 450,
+        "wires": [["toggle-debug"]]
+    },
+    {
+        "id": "inject-reset",
+        "type": "inject",
+        "z": "hash-rate-example",
+        "name": "Reset Monitoring",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 550,
+        "wires": [["reset-monitoring"]]
+    },
+    {
+        "id": "service-host",
+        "type": "service-host",
+        "z": "",
+        "name": "OpenAI Service",
+        "apiBase": "",
+        "secureApiKeyHeaderOrQueryName": "",
+        "secureApiKeyIsQuery": false,
+        "organizationId": ""
+    }
+]

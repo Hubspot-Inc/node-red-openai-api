@@ -551,7 +551,7 @@ var require_version = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.VERSION = void 0;
-    exports2.VERSION = "4.103.0";
+    exports2.VERSION = "4.104.0";
   }
 });
 
@@ -3609,12 +3609,12 @@ var require_lib2 = __commonJS({
   }
 });
 
-// node_modules/formdata-node/node_modules/web-streams-polyfill/dist/ponyfill.js
+// node_modules/web-streams-polyfill/dist/ponyfill.js
 var require_ponyfill = __commonJS({
-  "node_modules/formdata-node/node_modules/web-streams-polyfill/dist/ponyfill.js"(exports2, module2) {
-    !function(e, t) {
+  "node_modules/web-streams-polyfill/dist/ponyfill.js"(exports2, module2) {
+    !(function(e, t) {
       "object" == typeof exports2 && "undefined" != typeof module2 ? t(exports2) : "function" == typeof define && define.amd ? define(["exports"], t) : t((e = "undefined" != typeof globalThis ? globalThis : e || self).WebStreamsPolyfill = {});
-    }(exports2, function(e) {
+    })(exports2, (function(e) {
       "use strict";
       const t = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? Symbol : (e2) => `Symbol(${e2})`;
       function r() {
@@ -3707,26 +3707,26 @@ var require_ponyfill = __commonJS({
       }
       const R = t("[[AbortSteps]]"), T = t("[[ErrorSteps]]"), q = t("[[CancelSteps]]"), C = t("[[PullSteps]]"), P = t("[[ReleaseSteps]]");
       function E(e2, t2) {
-        e2._ownerReadableStream = t2, t2._reader = e2, "readable" === t2._state ? B(e2) : "closed" === t2._state ? function(e3) {
+        e2._ownerReadableStream = t2, t2._reader = e2, "readable" === t2._state ? B(e2) : "closed" === t2._state ? (function(e3) {
           B(e3), z(e3);
-        }(e2) : A(e2, t2._storedError);
+        })(e2) : A(e2, t2._storedError);
       }
       function W(e2, t2) {
         return Xt(e2._ownerReadableStream, t2);
       }
       function O(e2) {
         const t2 = e2._ownerReadableStream;
-        "readable" === t2._state ? j(e2, new TypeError("Reader was released and can no longer be used to monitor the stream's closedness")) : function(e3, t3) {
+        "readable" === t2._state ? j(e2, new TypeError("Reader was released and can no longer be used to monitor the stream's closedness")) : (function(e3, t3) {
           A(e3, t3);
-        }(e2, new TypeError("Reader was released and can no longer be used to monitor the stream's closedness")), t2._readableStreamController[P](), t2._reader = void 0, e2._ownerReadableStream = void 0;
+        })(e2, new TypeError("Reader was released and can no longer be used to monitor the stream's closedness")), t2._readableStreamController[P](), t2._reader = void 0, e2._ownerReadableStream = void 0;
       }
       function k(e2) {
         return new TypeError("Cannot " + e2 + " a stream using a released reader");
       }
       function B(e2) {
-        e2._closedPromise = c((t2, r2) => {
+        e2._closedPromise = c(((t2, r2) => {
           e2._closedPromise_resolve = t2, e2._closedPromise_reject = r2;
-        });
+        }));
       }
       function A(e2, t2) {
         B(e2), j(e2, t2);
@@ -3750,9 +3750,9 @@ var require_ponyfill = __commonJS({
         if ("function" != typeof e2) throw new TypeError(`${t2} is not a function.`);
       }
       function $(e2, t2) {
-        if (!/* @__PURE__ */ function(e3) {
+        if (!/* @__PURE__ */ (function(e3) {
           return "object" == typeof e3 && null !== e3 || "function" == typeof e3;
-        }(e2)) throw new TypeError(`${t2} is not an object.`);
+        })(e2)) throw new TypeError(`${t2} is not an object.`);
       }
       function M(e2, t2, r2) {
         if (void 0 === e2) throw new TypeError(`Parameter ${t2} is required in '${r2}'.`);
@@ -3770,9 +3770,9 @@ var require_ponyfill = __commonJS({
         const r2 = Number.MAX_SAFE_INTEGER;
         let o2 = Number(e2);
         if (o2 = N(o2), !L(o2)) throw new TypeError(`${t2} is not a finite number`);
-        if (o2 = function(e3) {
+        if (o2 = (function(e3) {
           return N(F(e3));
-        }(o2), o2 < 0 || o2 > r2) throw new TypeError(`${t2} is outside the accepted range of 0 to ${r2}, inclusive`);
+        })(o2), o2 < 0 || o2 > r2) throw new TypeError(`${t2} is outside the accepted range of 0 to ${r2}, inclusive`);
         return L(o2) && 0 !== o2 ? o2 : 0;
       }
       function H(e2) {
@@ -3825,21 +3825,21 @@ var require_ponyfill = __commonJS({
           if (!Z(this)) return f(te("read"));
           if (void 0 === this._ownerReadableStream) return f(k("read from"));
           let e2, t2;
-          const r2 = c((r3, o2) => {
+          const r2 = c(((r3, o2) => {
             e2 = r3, t2 = o2;
-          });
-          return function(e3, t3) {
+          }));
+          return (function(e3, t3) {
             const r3 = e3._ownerReadableStream;
             r3._disturbed = true, "closed" === r3._state ? t3._closeSteps() : "errored" === r3._state ? t3._errorSteps(r3._storedError) : r3._readableStreamController[C](t3);
-          }(this, { _chunkSteps: (t3) => e2({ value: t3, done: false }), _closeSteps: () => e2({ value: void 0, done: true }), _errorSteps: (e3) => t2(e3) }), r2;
+          })(this, { _chunkSteps: (t3) => e2({ value: t3, done: false }), _closeSteps: () => e2({ value: void 0, done: true }), _errorSteps: (e3) => t2(e3) }), r2;
         }
         releaseLock() {
           if (!Z(this)) throw te("releaseLock");
-          void 0 !== this._ownerReadableStream && function(e2) {
+          void 0 !== this._ownerReadableStream && (function(e2) {
             O(e2);
             const t2 = new TypeError("Reader was released");
             ee(e2, t2);
-          }(this);
+          })(this);
         }
       }
       function Z(e2) {
@@ -3847,9 +3847,9 @@ var require_ponyfill = __commonJS({
       }
       function ee(e2, t2) {
         const r2 = e2._readRequests;
-        e2._readRequests = new v(), r2.forEach((e3) => {
+        e2._readRequests = new v(), r2.forEach(((e3) => {
           e3._errorSteps(t2);
-        });
+        }));
       }
       function te(e2) {
         return new TypeError(`ReadableStreamDefaultReader.prototype.${e2} can only be used on a ReadableStreamDefaultReader`);
@@ -3870,13 +3870,13 @@ var require_ponyfill = __commonJS({
         _nextSteps() {
           if (this._isFinished) return Promise.resolve({ value: void 0, done: true });
           const e2 = this._reader;
-          return void 0 === e2 ? f(k("iterate")) : b(e2.read(), (e3) => {
+          return void 0 === e2 ? f(k("iterate")) : b(e2.read(), ((e3) => {
             var t2;
             return this._ongoingPromise = void 0, e3.done && (this._isFinished = true, null === (t2 = this._reader) || void 0 === t2 || t2.releaseLock(), this._reader = void 0), e3;
-          }, (e3) => {
+          }), ((e3) => {
             var t2;
             throw this._ongoingPromise = void 0, this._isFinished = true, null === (t2 = this._reader) || void 0 === t2 || t2.releaseLock(), this._reader = void 0, e3;
-          });
+          }));
         }
         _returnSteps(e2) {
           if (this._isFinished) return Promise.resolve({ value: e2, done: true });
@@ -3885,7 +3885,7 @@ var require_ponyfill = __commonJS({
           if (void 0 === t2) return f(k("finish iterating"));
           if (this._reader = void 0, !this._preventCancel) {
             const r2 = t2.cancel(e2);
-            return t2.releaseLock(), m(r2, () => ({ value: e2, done: true }));
+            return t2.releaseLock(), m(r2, (() => ({ value: e2, done: true })));
           }
           return t2.releaseLock(), d({ value: e2, done: true });
         }
@@ -3917,11 +3917,11 @@ var require_ponyfill = __commonJS({
         new Uint8Array(e2).set(new Uint8Array(r2, o2, n2), t2);
       }
       function se(e2) {
-        const t2 = function(e3, t3, r2) {
+        const t2 = (function(e3, t3, r2) {
           if (e3.slice) return e3.slice(t3, r2);
           const o2 = r2 - t3, n2 = new ArrayBuffer(o2);
           return le(n2, 0, e3, t3, o2), n2;
-        }(e2.buffer, e2.byteOffset, e2.byteOffset + e2.byteLength);
+        })(e2.buffer, e2.byteOffset, e2.byteOffset + e2.byteLength);
         return new Uint8Array(t2);
       }
       function ue(e2) {
@@ -3947,7 +3947,7 @@ var require_ponyfill = __commonJS({
         respond(e2) {
           if (!be(this)) throw Ae("respond");
           if (M(e2, 1, "respond"), e2 = x(e2, "First parameter"), void 0 === this._associatedReadableByteStreamController) throw new TypeError("This BYOB request has been invalidated");
-          this._view.buffer, function(e3, t2) {
+          this._view.buffer, (function(e3, t2) {
             const r2 = e3._pendingPullIntos.peek();
             if ("closed" === e3._controlledReadableByteStream._state) {
               if (0 !== t2) throw new TypeError("bytesWritten must be 0 when calling respond() on a closed stream");
@@ -3956,13 +3956,13 @@ var require_ponyfill = __commonJS({
               if (r2.bytesFilled + t2 > r2.byteLength) throw new RangeError("bytesWritten out of range");
             }
             r2.buffer = r2.buffer, Ce(e3, t2);
-          }(this._associatedReadableByteStreamController, e2);
+          })(this._associatedReadableByteStreamController, e2);
         }
         respondWithNewView(e2) {
           if (!be(this)) throw Ae("respondWithNewView");
           if (M(e2, 1, "respondWithNewView"), !ArrayBuffer.isView(e2)) throw new TypeError("You can only respond with array buffer views");
           if (void 0 === this._associatedReadableByteStreamController) throw new TypeError("This BYOB request has been invalidated");
-          e2.buffer, function(e3, t2) {
+          e2.buffer, (function(e3, t2) {
             const r2 = e3._pendingPullIntos.peek();
             if ("closed" === e3._controlledReadableByteStream._state) {
               if (0 !== t2.byteLength) throw new TypeError("The view's length must be 0 when calling respondWithNewView() on a closed stream");
@@ -3972,7 +3972,7 @@ var require_ponyfill = __commonJS({
             if (r2.bytesFilled + t2.byteLength > r2.byteLength) throw new RangeError("The region specified by view is larger than byobRequest");
             const o2 = t2.byteLength;
             r2.buffer = t2.buffer, Ce(e3, o2);
-          }(this._associatedReadableByteStreamController, e2);
+          })(this._associatedReadableByteStreamController, e2);
         }
       }
       Object.defineProperties(ReadableStreamBYOBRequest.prototype, { respond: { enumerable: true }, respondWithNewView: { enumerable: true }, view: { enumerable: true } }), a(ReadableStreamBYOBRequest.prototype.respond, "respond"), a(ReadableStreamBYOBRequest.prototype.respondWithNewView, "respondWithNewView"), "symbol" == typeof t.toStringTag && Object.defineProperty(ReadableStreamBYOBRequest.prototype, t.toStringTag, { value: "ReadableStreamBYOBRequest", configurable: true });
@@ -3982,15 +3982,15 @@ var require_ponyfill = __commonJS({
         }
         get byobRequest() {
           if (!fe(this)) throw je("byobRequest");
-          return function(e2) {
+          return (function(e2) {
             if (null === e2._byobRequest && e2._pendingPullIntos.length > 0) {
               const t2 = e2._pendingPullIntos.peek(), r2 = new Uint8Array(t2.buffer, t2.byteOffset + t2.bytesFilled, t2.byteLength - t2.bytesFilled), o2 = Object.create(ReadableStreamBYOBRequest.prototype);
-              !function(e3, t3, r3) {
+              !(function(e3, t3, r3) {
                 e3._associatedReadableByteStreamController = t3, e3._view = r3;
-              }(o2, e2, r2), e2._byobRequest = o2;
+              })(o2, e2, r2), e2._byobRequest = o2;
             }
             return e2._byobRequest;
-          }(this);
+          })(this);
         }
         get desiredSize() {
           if (!fe(this)) throw je("desiredSize");
@@ -4001,7 +4001,7 @@ var require_ponyfill = __commonJS({
           if (this._closeRequested) throw new TypeError("The stream has already been closed; do not close it again!");
           const e2 = this._controlledReadableByteStream._state;
           if ("readable" !== e2) throw new TypeError(`The stream (in ${e2} state) is not in the readable state and cannot be closed`);
-          !function(e3) {
+          !(function(e3) {
             const t2 = e3._controlledReadableByteStream;
             if (e3._closeRequested || "readable" !== t2._state) return;
             if (e3._queueTotalSize > 0) return void (e3._closeRequested = true);
@@ -4012,7 +4012,7 @@ var require_ponyfill = __commonJS({
               }
             }
             Ee(e3), Jt(t2);
-          }(this);
+          })(this);
         }
         enqueue(e2) {
           if (!fe(this)) throw je("enqueue");
@@ -4022,7 +4022,7 @@ var require_ponyfill = __commonJS({
           if (this._closeRequested) throw new TypeError("stream is closed or draining");
           const t2 = this._controlledReadableByteStream._state;
           if ("readable" !== t2) throw new TypeError(`The stream (in ${t2} state) is not in the readable state and cannot be enqueued to`);
-          !function(e3, t3) {
+          !(function(e3, t3) {
             const r2 = e3._controlledReadableByteStream;
             if (e3._closeRequested || "readable" !== r2._state) return;
             const o2 = t3.buffer, n2 = t3.byteOffset, a2 = t3.byteLength, i2 = o2;
@@ -4030,20 +4030,20 @@ var require_ponyfill = __commonJS({
               const t4 = e3._pendingPullIntos.peek();
               t4.buffer, 0, Te(e3), t4.buffer = t4.buffer, "none" === t4.readerType && Se(e3, t4);
             }
-            if (K(r2)) if (function(e4) {
+            if (K(r2)) if ((function(e4) {
               const t4 = e4._controlledReadableByteStream._reader;
               for (; t4._readRequests.length > 0; ) {
                 if (0 === e4._queueTotalSize) return;
                 Oe(e4, t4._readRequests.shift());
               }
-            }(e3), 0 === J(r2)) ye(e3, i2, n2, a2);
+            })(e3), 0 === J(r2)) ye(e3, i2, n2, a2);
             else {
               e3._pendingPullIntos.length > 0 && Pe(e3);
               X(r2, new Uint8Array(i2, n2, a2), false);
             }
             else Fe(r2) ? (ye(e3, i2, n2, a2), qe(e3)) : ye(e3, i2, n2, a2);
             he(e3);
-          }(this, e2);
+          })(this, e2);
         }
         error(e2) {
           if (!fe(this)) throw je("error");
@@ -4084,7 +4084,7 @@ var require_ponyfill = __commonJS({
         return !!o(e2) && (!!Object.prototype.hasOwnProperty.call(e2, "_associatedReadableByteStreamController") && e2 instanceof ReadableStreamBYOBRequest);
       }
       function he(e2) {
-        const t2 = function(e3) {
+        const t2 = (function(e3) {
           const t3 = e3._controlledReadableByteStream;
           if ("readable" !== t3._state) return false;
           if (e3._closeRequested) return false;
@@ -4093,11 +4093,11 @@ var require_ponyfill = __commonJS({
           if (Fe(t3) && Le(t3) > 0) return true;
           if (ke(e3) > 0) return true;
           return false;
-        }(e2);
+        })(e2);
         if (!t2) return;
         if (e2._pulling) return void (e2._pullAgain = true);
         e2._pulling = true;
-        h(e2._pullAlgorithm(), () => (e2._pulling = false, e2._pullAgain && (e2._pullAgain = false, he(e2)), null), (t3) => (We(e2, t3), null));
+        h(e2._pullAlgorithm(), (() => (e2._pulling = false, e2._pullAgain && (e2._pullAgain = false, he(e2)), null)), ((t3) => (We(e2, t3), null)));
       }
       function _e(e2) {
         Te(e2), e2._pendingPullIntos = new v();
@@ -4106,10 +4106,10 @@ var require_ponyfill = __commonJS({
         let r2 = false;
         "closed" === e2._state && (r2 = true);
         const o2 = me(t2);
-        "default" === t2.readerType ? X(e2, o2, r2) : function(e3, t3, r3) {
+        "default" === t2.readerType ? X(e2, o2, r2) : (function(e3, t3, r3) {
           const o3 = e3._reader._readIntoRequests.shift();
           r3 ? o3._closeSteps(t3) : o3._chunkSteps(t3);
-        }(e2, o2, r2);
+        })(e2, o2, r2);
       }
       function me(e2) {
         const t2 = e2.bytesFilled, r2 = e2.elementSize;
@@ -4160,11 +4160,11 @@ var require_ponyfill = __commonJS({
       function Ce(e2, t2) {
         const r2 = e2._pendingPullIntos.peek();
         Te(e2);
-        "closed" === e2._controlledReadableByteStream._state ? function(e3, t3) {
+        "closed" === e2._controlledReadableByteStream._state ? (function(e3, t3) {
           "none" === t3.readerType && Pe(e3);
           const r3 = e3._controlledReadableByteStream;
           if (Fe(r3)) for (; Le(r3) > 0; ) pe(r3, Pe(e3));
-        }(e2, r2) : function(e3, t3, r3) {
+        })(e2, r2) : (function(e3, t3, r3) {
           if (ve(0, t3, r3), "none" === r3.readerType) return Se(e3, r3), void qe(e3);
           if (r3.bytesFilled < r3.elementSize) return;
           Pe(e3);
@@ -4174,7 +4174,7 @@ var require_ponyfill = __commonJS({
             ge(e3, r3.buffer, t4 - o2, o2);
           }
           r3.bytesFilled -= o2, pe(e3._controlledReadableByteStream, r3), qe(e3);
-        }(e2, t2, r2), he(e2);
+        })(e2, t2, r2), he(e2);
       }
       function Pe(e2) {
         return e2._pendingPullIntos.shift();
@@ -4203,9 +4203,9 @@ var require_ponyfill = __commonJS({
         }, a2 = void 0 !== t2.pull ? () => t2.pull(o2) : () => d(void 0), i2 = void 0 !== t2.cancel ? (e3) => t2.cancel(e3) : () => d(void 0);
         const l2 = t2.autoAllocateChunkSize;
         if (0 === l2) throw new TypeError("autoAllocateChunkSize must be greater than 0");
-        !function(e3, t3, r3, o3, n3, a3, i3) {
-          t3._controlledReadableByteStream = e3, t3._pullAgain = false, t3._pulling = false, t3._byobRequest = null, t3._queue = t3._queueTotalSize = void 0, de(t3), t3._closeRequested = false, t3._started = false, t3._strategyHWM = a3, t3._pullAlgorithm = o3, t3._cancelAlgorithm = n3, t3._autoAllocateChunkSize = i3, t3._pendingPullIntos = new v(), e3._readableStreamController = t3, h(d(r3()), () => (t3._started = true, he(t3), null), (e4) => (We(t3, e4), null));
-        }(e2, o2, n2, a2, i2, r2, l2);
+        !(function(e3, t3, r3, o3, n3, a3, i3) {
+          t3._controlledReadableByteStream = e3, t3._pullAgain = false, t3._pulling = false, t3._byobRequest = null, t3._queue = t3._queueTotalSize = void 0, de(t3), t3._closeRequested = false, t3._started = false, t3._strategyHWM = a3, t3._pullAlgorithm = o3, t3._cancelAlgorithm = n3, t3._autoAllocateChunkSize = i3, t3._pendingPullIntos = new v(), e3._readableStreamController = t3, h(d(r3()), (() => (t3._started = true, he(t3), null)), ((e4) => (We(t3, e4), null)));
+        })(e2, o2, n2, a2, i2, r2, l2);
       }
       function Ae(e2) {
         return new TypeError(`ReadableStreamBYOBRequest.prototype.${e2} can only be used on a ReadableStreamBYOBRequest`);
@@ -4243,12 +4243,12 @@ var require_ponyfill = __commonJS({
           if (0 === e2.buffer.byteLength) return f(new TypeError("view's buffer must have non-zero byteLength"));
           if (e2.buffer, void 0 === this._ownerReadableStream) return f(k("read from"));
           let t2, r2;
-          const o2 = c((e3, o3) => {
+          const o2 = c(((e3, o3) => {
             t2 = e3, r2 = o3;
-          });
-          return function(e3, t3, r3) {
+          }));
+          return (function(e3, t3, r3) {
             const o3 = e3._ownerReadableStream;
-            o3._disturbed = true, "errored" === o3._state ? r3._errorSteps(o3._storedError) : function(e4, t4, r4) {
+            o3._disturbed = true, "errored" === o3._state ? r3._errorSteps(o3._storedError) : (function(e4, t4, r4) {
               const o4 = e4._controlledReadableByteStream;
               let n2 = 1;
               t4.constructor !== DataView && (n2 = t4.constructor.BYTES_PER_ELEMENT);
@@ -4270,16 +4270,16 @@ var require_ponyfill = __commonJS({
                 const e5 = new a2(l2.buffer, l2.byteOffset, 0);
                 r4._closeSteps(e5);
               }
-            }(o3._readableStreamController, t3, r3);
-          }(this, e2, { _chunkSteps: (e3) => t2({ value: e3, done: false }), _closeSteps: (e3) => t2({ value: e3, done: true }), _errorSteps: (e3) => r2(e3) }), o2;
+            })(o3._readableStreamController, t3, r3);
+          })(this, e2, { _chunkSteps: (e3) => t2({ value: e3, done: false }), _closeSteps: (e3) => t2({ value: e3, done: true }), _errorSteps: (e3) => r2(e3) }), o2;
         }
         releaseLock() {
           if (!De(this)) throw $e("releaseLock");
-          void 0 !== this._ownerReadableStream && function(e2) {
+          void 0 !== this._ownerReadableStream && (function(e2) {
             O(e2);
             const t2 = new TypeError("Reader was released");
             Ie(e2, t2);
-          }(this);
+          })(this);
         }
       }
       function De(e2) {
@@ -4287,9 +4287,9 @@ var require_ponyfill = __commonJS({
       }
       function Ie(e2, t2) {
         const r2 = e2._readIntoRequests;
-        e2._readIntoRequests = new v(), r2.forEach((e3) => {
+        e2._readIntoRequests = new v(), r2.forEach(((e3) => {
           e3._errorSteps(t2);
-        });
+        }));
       }
       function $e(e2) {
         return new TypeError(`ReadableStreamBYOBReader.prototype.${e2} can only be used on a ReadableStreamBYOBReader`);
@@ -4329,16 +4329,16 @@ var require_ponyfill = __commonJS({
       class WritableStream {
         constructor(e2 = {}, t2 = {}) {
           void 0 === e2 ? e2 = null : $(e2, "First parameter");
-          const r2 = Qe(t2, "Second parameter"), o2 = function(e3, t3) {
+          const r2 = Qe(t2, "Second parameter"), o2 = (function(e3, t3) {
             D(e3, t3);
             const r3 = null == e3 ? void 0 : e3.abort, o3 = null == e3 ? void 0 : e3.close, n3 = null == e3 ? void 0 : e3.start, a3 = null == e3 ? void 0 : e3.type, i2 = null == e3 ? void 0 : e3.write;
             return { abort: void 0 === r3 ? void 0 : xe(r3, e3, `${t3} has member 'abort' that`), close: void 0 === o3 ? void 0 : He(o3, e3, `${t3} has member 'close' that`), start: void 0 === n3 ? void 0 : Ve(n3, e3, `${t3} has member 'start' that`), write: void 0 === i2 ? void 0 : Ue(i2, e3, `${t3} has member 'write' that`), type: a3 };
-          }(e2, "First parameter");
+          })(e2, "First parameter");
           var n2;
           (n2 = this)._state = "writable", n2._storedError = void 0, n2._writer = void 0, n2._writableStreamController = void 0, n2._writeRequests = new v(), n2._inFlightWriteRequest = void 0, n2._closeRequest = void 0, n2._inFlightCloseRequest = void 0, n2._pendingAbortRequest = void 0, n2._backpressure = false;
           if (void 0 !== o2.type) throw new RangeError("Invalid type is specified");
           const a2 = Ye(r2);
-          !function(e3, t3, r3, o3) {
+          !(function(e3, t3, r3, o3) {
             const n3 = Object.create(WritableStreamDefaultController.prototype);
             let a3, i2, l2, s2;
             a3 = void 0 !== t3.start ? () => t3.start(n3) : () => {
@@ -4346,16 +4346,16 @@ var require_ponyfill = __commonJS({
             i2 = void 0 !== t3.write ? (e4) => t3.write(e4, n3) : () => d(void 0);
             l2 = void 0 !== t3.close ? () => t3.close() : () => d(void 0);
             s2 = void 0 !== t3.abort ? (e4) => t3.abort(e4) : () => d(void 0);
-            !function(e4, t4, r4, o4, n4, a4, i3, l3) {
-              t4._controlledWritableStream = e4, e4._writableStreamController = t4, t4._queue = void 0, t4._queueTotalSize = void 0, de(t4), t4._abortReason = void 0, t4._abortController = function() {
+            !(function(e4, t4, r4, o4, n4, a4, i3, l3) {
+              t4._controlledWritableStream = e4, e4._writableStreamController = t4, t4._queue = void 0, t4._queueTotalSize = void 0, de(t4), t4._abortReason = void 0, t4._abortController = (function() {
                 if (Ge) return new AbortController();
-              }(), t4._started = false, t4._strategySizeAlgorithm = l3, t4._strategyHWM = i3, t4._writeAlgorithm = o4, t4._closeAlgorithm = n4, t4._abortAlgorithm = a4;
+              })(), t4._started = false, t4._strategySizeAlgorithm = l3, t4._strategyHWM = i3, t4._writeAlgorithm = o4, t4._closeAlgorithm = n4, t4._abortAlgorithm = a4;
               const s3 = ht(t4);
               at(e4, s3);
               const u2 = r4();
-              h(d(u2), () => (t4._started = true, ft(t4), null), (r5) => (t4._started = true, et(e4, r5), null));
-            }(e3, n3, a3, i2, l2, s2, r3, o3);
-          }(this, o2, Me(r2, 1), a2);
+              h(d(u2), (() => (t4._started = true, ft(t4), null)), ((r5) => (t4._started = true, et(e4, r5), null)));
+            })(e3, n3, a3, i2, l2, s2, r3, o3);
+          })(this, o2, Me(r2, 1), a2);
         }
         get locked() {
           if (!Xe(this)) throw pt("locked");
@@ -4387,18 +4387,18 @@ var require_ponyfill = __commonJS({
         if (void 0 !== e2._pendingAbortRequest) return e2._pendingAbortRequest._promise;
         let n2 = false;
         "erroring" === o2 && (n2 = true, t2 = void 0);
-        const a2 = c((r3, o3) => {
+        const a2 = c(((r3, o3) => {
           e2._pendingAbortRequest = { _promise: void 0, _resolve: r3, _reject: o3, _reason: t2, _wasAlreadyErroring: n2 };
-        });
+        }));
         return e2._pendingAbortRequest._promise = a2, n2 || tt(e2, t2), a2;
       }
       function Ze(e2) {
         const t2 = e2._state;
         if ("closed" === t2 || "errored" === t2) return f(new TypeError(`The stream (in ${t2} state) is not in the writable state and cannot be closed`));
-        const r2 = c((t3, r3) => {
+        const r2 = c(((t3, r3) => {
           const o3 = { _resolve: t3, _reject: r3 };
           e2._closeRequest = o3;
-        }), o2 = e2._writer;
+        })), o2 = e2._writer;
         var n2;
         return void 0 !== o2 && e2._backpressure && "writable" === t2 && Et(o2), ce(n2 = e2._writableStreamController, st, 0), ft(n2), r2;
       }
@@ -4409,20 +4409,20 @@ var require_ponyfill = __commonJS({
         const r2 = e2._writableStreamController;
         e2._state = "erroring", e2._storedError = t2;
         const o2 = e2._writer;
-        void 0 !== o2 && lt(o2, t2), !function(e3) {
+        void 0 !== o2 && lt(o2, t2), !(function(e3) {
           if (void 0 === e3._inFlightWriteRequest && void 0 === e3._inFlightCloseRequest) return false;
           return true;
-        }(e2) && r2._started && rt(e2);
+        })(e2) && r2._started && rt(e2);
       }
       function rt(e2) {
         e2._state = "errored", e2._writableStreamController[T]();
         const t2 = e2._storedError;
-        if (e2._writeRequests.forEach((e3) => {
+        if (e2._writeRequests.forEach(((e3) => {
           e3._reject(t2);
-        }), e2._writeRequests = new v(), void 0 === e2._pendingAbortRequest) return void nt(e2);
+        })), e2._writeRequests = new v(), void 0 === e2._pendingAbortRequest) return void nt(e2);
         const r2 = e2._pendingAbortRequest;
         if (e2._pendingAbortRequest = void 0, r2._wasAlreadyErroring) return r2._reject(t2), void nt(e2);
-        h(e2._writableStreamController[R](r2._reason), () => (r2._resolve(), nt(e2), null), (t3) => (r2._reject(t3), nt(e2), null));
+        h(e2._writableStreamController[R](r2._reason), (() => (r2._resolve(), nt(e2), null)), ((t3) => (r2._reject(t3), nt(e2), null)));
       }
       function ot(e2) {
         return void 0 !== e2._closeRequest || void 0 !== e2._inFlightCloseRequest;
@@ -4434,16 +4434,16 @@ var require_ponyfill = __commonJS({
       }
       function at(e2, t2) {
         const r2 = e2._writer;
-        void 0 !== r2 && t2 !== e2._backpressure && (t2 ? function(e3) {
+        void 0 !== r2 && t2 !== e2._backpressure && (t2 ? (function(e3) {
           Tt(e3);
-        }(r2) : Et(r2)), e2._backpressure = t2;
+        })(r2) : Et(r2)), e2._backpressure = t2;
       }
       Object.defineProperties(WritableStream.prototype, { abort: { enumerable: true }, close: { enumerable: true }, getWriter: { enumerable: true }, locked: { enumerable: true } }), a(WritableStream.prototype.abort, "abort"), a(WritableStream.prototype.close, "close"), a(WritableStream.prototype.getWriter, "getWriter"), "symbol" == typeof t.toStringTag && Object.defineProperty(WritableStream.prototype, t.toStringTag, { value: "WritableStream", configurable: true });
       class WritableStreamDefaultWriter {
         constructor(e2) {
-          if (M(e2, 1, "WritableStreamDefaultWriter"), function(e3, t3) {
+          if (M(e2, 1, "WritableStreamDefaultWriter"), (function(e3, t3) {
             if (!Xe(e3)) throw new TypeError(`${t3} is not a WritableStream.`);
-          }(e2, "First parameter"), Je(e2)) throw new TypeError("This stream has already been locked for exclusive writing by another writer");
+          })(e2, "First parameter"), Je(e2)) throw new TypeError("This stream has already been locked for exclusive writing by another writer");
           this._ownerWritableStream = e2, e2._writer = this;
           const t2 = e2._state;
           if ("writable" === t2) !ot(e2) && e2._backpressure ? Tt(this) : Ct(this), St(this);
@@ -4461,20 +4461,20 @@ var require_ponyfill = __commonJS({
         get desiredSize() {
           if (!it(this)) throw yt("desiredSize");
           if (void 0 === this._ownerWritableStream) throw gt("desiredSize");
-          return function(e2) {
+          return (function(e2) {
             const t2 = e2._ownerWritableStream, r2 = t2._state;
             if ("errored" === r2 || "erroring" === r2) return null;
             if ("closed" === r2) return 0;
             return dt(t2._writableStreamController);
-          }(this);
+          })(this);
         }
         get ready() {
           return it(this) ? this._readyPromise : f(yt("ready"));
         }
         abort(e2) {
-          return it(this) ? void 0 === this._ownerWritableStream ? f(gt("abort")) : function(e3, t2) {
+          return it(this) ? void 0 === this._ownerWritableStream ? f(gt("abort")) : (function(e3, t2) {
             return Ke(e3._ownerWritableStream, t2);
-          }(this, e2) : f(yt("abort"));
+          })(this, e2) : f(yt("abort"));
         }
         close() {
           if (!it(this)) return f(yt("close"));
@@ -4483,36 +4483,36 @@ var require_ponyfill = __commonJS({
         }
         releaseLock() {
           if (!it(this)) throw yt("releaseLock");
-          void 0 !== this._ownerWritableStream && function(e2) {
+          void 0 !== this._ownerWritableStream && (function(e2) {
             const t2 = e2._ownerWritableStream, r2 = new TypeError("Writer was released and can no longer be used to monitor the stream's closedness");
-            lt(e2, r2), function(e3, t3) {
-              "pending" === e3._closedPromiseState ? vt(e3, t3) : function(e4, t4) {
+            lt(e2, r2), (function(e3, t3) {
+              "pending" === e3._closedPromiseState ? vt(e3, t3) : (function(e4, t4) {
                 wt(e4, t4);
-              }(e3, t3);
-            }(e2, r2), t2._writer = void 0, e2._ownerWritableStream = void 0;
-          }(this);
+              })(e3, t3);
+            })(e2, r2), t2._writer = void 0, e2._ownerWritableStream = void 0;
+          })(this);
         }
         write(e2) {
-          return it(this) ? void 0 === this._ownerWritableStream ? f(gt("write to")) : function(e3, t2) {
-            const r2 = e3._ownerWritableStream, o2 = r2._writableStreamController, n2 = function(e4, t3) {
+          return it(this) ? void 0 === this._ownerWritableStream ? f(gt("write to")) : (function(e3, t2) {
+            const r2 = e3._ownerWritableStream, o2 = r2._writableStreamController, n2 = (function(e4, t3) {
               try {
                 return e4._strategySizeAlgorithm(t3);
               } catch (t4) {
                 return bt(e4, t4), 1;
               }
-            }(o2, t2);
+            })(o2, t2);
             if (r2 !== e3._ownerWritableStream) return f(gt("write to"));
             const a2 = r2._state;
             if ("errored" === a2) return f(r2._storedError);
             if (ot(r2) || "closed" === a2) return f(new TypeError("The stream is closing or closed and cannot be written to"));
             if ("erroring" === a2) return f(r2._storedError);
-            const i2 = function(e4) {
-              return c((t3, r3) => {
+            const i2 = (function(e4) {
+              return c(((t3, r3) => {
                 const o3 = { _resolve: t3, _reject: r3 };
                 e4._writeRequests.push(o3);
-              });
-            }(r2);
-            return function(e4, t3, r3) {
+              }));
+            })(r2);
+            return (function(e4, t3, r3) {
               try {
                 ce(e4, t3, r3);
               } catch (t4) {
@@ -4523,17 +4523,17 @@ var require_ponyfill = __commonJS({
                 at(o3, ht(e4));
               }
               ft(e4);
-            }(o2, t2, n2), i2;
-          }(this, e2) : f(yt("write"));
+            })(o2, t2, n2), i2;
+          })(this, e2) : f(yt("write"));
         }
       }
       function it(e2) {
         return !!o(e2) && (!!Object.prototype.hasOwnProperty.call(e2, "_ownerWritableStream") && e2 instanceof WritableStreamDefaultWriter);
       }
       function lt(e2, t2) {
-        "pending" === e2._readyPromiseState ? Pt(e2, t2) : function(e3, t3) {
+        "pending" === e2._readyPromiseState ? Pt(e2, t2) : (function(e3, t3) {
           qt(e3, t3);
-        }(e2, t2);
+        })(e2, t2);
       }
       Object.defineProperties(WritableStreamDefaultWriter.prototype, { abort: { enumerable: true }, close: { enumerable: true }, releaseLock: { enumerable: true }, write: { enumerable: true }, closed: { enumerable: true }, desiredSize: { enumerable: true }, ready: { enumerable: true } }), a(WritableStreamDefaultWriter.prototype.abort, "abort"), a(WritableStreamDefaultWriter.prototype.close, "close"), a(WritableStreamDefaultWriter.prototype.releaseLock, "releaseLock"), a(WritableStreamDefaultWriter.prototype.write, "write"), "symbol" == typeof t.toStringTag && Object.defineProperty(WritableStreamDefaultWriter.prototype, t.toStringTag, { value: "WritableStreamDefaultWriter", configurable: true });
       const st = {};
@@ -4578,38 +4578,38 @@ var require_ponyfill = __commonJS({
         if ("erroring" === t2._state) return void rt(t2);
         if (0 === e2._queue.length) return;
         const r2 = e2._queue.peek().value;
-        r2 === st ? function(e3) {
+        r2 === st ? (function(e3) {
           const t3 = e3._controlledWritableStream;
           (function(e4) {
             e4._inFlightCloseRequest = e4._closeRequest, e4._closeRequest = void 0;
           })(t3), ue(e3);
           const r3 = e3._closeAlgorithm();
-          ct(e3), h(r3, () => (function(e4) {
+          ct(e3), h(r3, (() => ((function(e4) {
             e4._inFlightCloseRequest._resolve(void 0), e4._inFlightCloseRequest = void 0, "erroring" === e4._state && (e4._storedError = void 0, void 0 !== e4._pendingAbortRequest && (e4._pendingAbortRequest._resolve(), e4._pendingAbortRequest = void 0)), e4._state = "closed";
             const t4 = e4._writer;
             void 0 !== t4 && Rt(t4);
-          }(t3), null), (e4) => (function(e5, t4) {
+          })(t3), null)), ((e4) => ((function(e5, t4) {
             e5._inFlightCloseRequest._reject(t4), e5._inFlightCloseRequest = void 0, void 0 !== e5._pendingAbortRequest && (e5._pendingAbortRequest._reject(t4), e5._pendingAbortRequest = void 0), et(e5, t4);
-          }(t3, e4), null));
-        }(e2) : function(e3, t3) {
+          })(t3, e4), null)));
+        })(e2) : (function(e3, t3) {
           const r3 = e3._controlledWritableStream;
-          !function(e4) {
+          !(function(e4) {
             e4._inFlightWriteRequest = e4._writeRequests.shift();
-          }(r3);
-          h(e3._writeAlgorithm(t3), () => {
-            !function(e4) {
+          })(r3);
+          h(e3._writeAlgorithm(t3), (() => {
+            !(function(e4) {
               e4._inFlightWriteRequest._resolve(void 0), e4._inFlightWriteRequest = void 0;
-            }(r3);
+            })(r3);
             const t4 = r3._state;
             if (ue(e3), !ot(r3) && "writable" === t4) {
               const t5 = ht(e3);
               at(r3, t5);
             }
             return ft(e3), null;
-          }, (t4) => ("writable" === r3._state && ct(e3), function(e4, t5) {
+          }), ((t4) => ("writable" === r3._state && ct(e3), (function(e4, t5) {
             e4._inFlightWriteRequest._reject(t5), e4._inFlightWriteRequest = void 0, et(e4, t5);
-          }(r3, t4), null));
-        }(e2, r2);
+          })(r3, t4), null)));
+        })(e2, r2);
       }
       function bt(e2, t2) {
         "writable" === e2._controlledWritableStream._state && _t(e2, t2);
@@ -4634,9 +4634,9 @@ var require_ponyfill = __commonJS({
         return new TypeError("Cannot " + e2 + " a stream using a released writer");
       }
       function St(e2) {
-        e2._closedPromise = c((t2, r2) => {
+        e2._closedPromise = c(((t2, r2) => {
           e2._closedPromise_resolve = t2, e2._closedPromise_reject = r2, e2._closedPromiseState = "pending";
-        });
+        }));
       }
       function wt(e2, t2) {
         St(e2), vt(e2, t2);
@@ -4648,9 +4648,9 @@ var require_ponyfill = __commonJS({
         void 0 !== e2._closedPromise_resolve && (e2._closedPromise_resolve(void 0), e2._closedPromise_resolve = void 0, e2._closedPromise_reject = void 0, e2._closedPromiseState = "resolved");
       }
       function Tt(e2) {
-        e2._readyPromise = c((t2, r2) => {
+        e2._readyPromise = c(((t2, r2) => {
           e2._readyPromise_resolve = t2, e2._readyPromise_reject = r2;
-        }), e2._readyPromiseState = "pending";
+        })), e2._readyPromiseState = "pending";
       }
       function qt(e2, t2) {
         Tt(e2), Pt(e2, t2);
@@ -4666,71 +4666,71 @@ var require_ponyfill = __commonJS({
       }
       Object.defineProperties(WritableStreamDefaultController.prototype, { abortReason: { enumerable: true }, signal: { enumerable: true }, error: { enumerable: true } }), "symbol" == typeof t.toStringTag && Object.defineProperty(WritableStreamDefaultController.prototype, t.toStringTag, { value: "WritableStreamDefaultController", configurable: true });
       const Wt = "undefined" != typeof DOMException ? DOMException : void 0;
-      const Ot = function(e2) {
+      const Ot = (function(e2) {
         if ("function" != typeof e2 && "object" != typeof e2) return false;
         try {
           return new e2(), true;
         } catch (e3) {
           return false;
         }
-      }(Wt) ? Wt : function() {
+      })(Wt) ? Wt : (function() {
         const e2 = function(e3, t2) {
           this.message = e3 || "", this.name = t2 || "Error", Error.captureStackTrace && Error.captureStackTrace(this, this.constructor);
         };
         return e2.prototype = Object.create(Error.prototype), Object.defineProperty(e2.prototype, "constructor", { value: e2, writable: true, configurable: true }), e2;
-      }();
+      })();
       function kt(e2, t2, r2, o2, n2, a2) {
         const i2 = e2.getReader(), l2 = t2.getWriter();
         Ut(e2) && (e2._disturbed = true);
         let s2, u2, p2, S2 = false, w2 = false, v2 = "readable", R2 = "writable", T2 = false, q2 = false;
-        const C2 = c((e3) => {
+        const C2 = c(((e3) => {
           p2 = e3;
-        });
+        }));
         let P2 = Promise.resolve(void 0);
-        return c((E2, W2) => {
+        return c(((E2, W2) => {
           let O2;
           function k2() {
             if (S2) return;
-            const e3 = c((e4, t3) => {
-              !function r3(o3) {
-                o3 ? e4() : b(function() {
+            const e3 = c(((e4, t3) => {
+              !(function r3(o3) {
+                o3 ? e4() : b((function() {
                   if (S2) return d(true);
-                  return b(l2.ready, () => b(i2.read(), (e5) => !!e5.done || (P2 = l2.write(e5.value), y(P2), false)));
-                }(), r3, t3);
-              }(false);
-            });
+                  return b(l2.ready, (() => b(i2.read(), ((e5) => !!e5.done || (P2 = l2.write(e5.value), y(P2), false)))));
+                })(), r3, t3);
+              })(false);
+            }));
             y(e3);
           }
           function B2() {
-            return v2 = "closed", r2 ? L2() : z2(() => (Xe(t2) && (T2 = ot(t2), R2 = t2._state), T2 || "closed" === R2 ? d(void 0) : "erroring" === R2 || "errored" === R2 ? f(u2) : (T2 = true, l2.close())), false, void 0), null;
+            return v2 = "closed", r2 ? L2() : z2((() => (Xe(t2) && (T2 = ot(t2), R2 = t2._state), T2 || "closed" === R2 ? d(void 0) : "erroring" === R2 || "errored" === R2 ? f(u2) : (T2 = true, l2.close()))), false, void 0), null;
           }
           function A2(e3) {
-            return S2 || (v2 = "errored", s2 = e3, o2 ? L2(true, e3) : z2(() => l2.abort(e3), true, e3)), null;
+            return S2 || (v2 = "errored", s2 = e3, o2 ? L2(true, e3) : z2((() => l2.abort(e3)), true, e3)), null;
           }
           function j2(e3) {
-            return w2 || (R2 = "errored", u2 = e3, n2 ? L2(true, e3) : z2(() => i2.cancel(e3), true, e3)), null;
+            return w2 || (R2 = "errored", u2 = e3, n2 ? L2(true, e3) : z2((() => i2.cancel(e3)), true, e3)), null;
           }
           if (void 0 !== a2 && (O2 = () => {
             const e3 = void 0 !== a2.reason ? a2.reason : new Ot("Aborted", "AbortError"), t3 = [];
-            o2 || t3.push(() => "writable" === R2 ? l2.abort(e3) : d(void 0)), n2 || t3.push(() => "readable" === v2 ? i2.cancel(e3) : d(void 0)), z2(() => Promise.all(t3.map((e4) => e4())), true, e3);
+            o2 || t3.push((() => "writable" === R2 ? l2.abort(e3) : d(void 0))), n2 || t3.push((() => "readable" === v2 ? i2.cancel(e3) : d(void 0))), z2((() => Promise.all(t3.map(((e4) => e4())))), true, e3);
           }, a2.aborted ? O2() : a2.addEventListener("abort", O2)), Ut(e2) && (v2 = e2._state, s2 = e2._storedError), Xe(t2) && (R2 = t2._state, u2 = t2._storedError, T2 = ot(t2)), Ut(e2) && Xe(t2) && (q2 = true, p2()), "errored" === v2) A2(s2);
           else if ("erroring" === R2 || "errored" === R2) j2(u2);
           else if ("closed" === v2) B2();
           else if (T2 || "closed" === R2) {
             const e3 = new TypeError("the destination writable stream closed before all data could be piped to it");
-            n2 ? L2(true, e3) : z2(() => i2.cancel(e3), true, e3);
+            n2 ? L2(true, e3) : z2((() => i2.cancel(e3)), true, e3);
           }
           function z2(e3, t3, r3) {
             function o3() {
-              return "writable" !== R2 || T2 ? n3() : _(function() {
+              return "writable" !== R2 || T2 ? n3() : _((function() {
                 let e4;
-                return d(function t4() {
+                return d((function t4() {
                   if (e4 !== P2) return e4 = P2, m(P2, t4, t4);
-                }());
-              }(), n3), null;
+                })());
+              })(), n3), null;
             }
             function n3() {
-              return e3 ? h(e3(), () => F2(t3, r3), (e4) => F2(true, e4)) : F2(t3, r3), null;
+              return e3 ? h(e3(), (() => F2(t3, r3)), ((e4) => F2(true, e4))) : F2(t3, r3), null;
             }
             S2 || (S2 = true, q2 ? o3() : _(C2, o3));
           }
@@ -4740,30 +4740,30 @@ var require_ponyfill = __commonJS({
           function F2(e3, t3) {
             return w2 = true, l2.releaseLock(), i2.releaseLock(), void 0 !== a2 && a2.removeEventListener("abort", O2), e3 ? W2(t3) : E2(void 0), null;
           }
-          S2 || (h(i2.closed, B2, A2), h(l2.closed, function() {
+          S2 || (h(i2.closed, B2, A2), h(l2.closed, (function() {
             return w2 || (R2 = "closed"), null;
-          }, j2)), q2 ? k2() : g(() => {
+          }), j2)), q2 ? k2() : g((() => {
             q2 = true, p2(), k2();
-          });
-        });
+          }));
+        }));
       }
       function Bt(e2, t2) {
-        return function(e3) {
+        return (function(e3) {
           try {
             return e3.getReader({ mode: "byob" }).releaseLock(), true;
           } catch (e4) {
             return false;
           }
-        }(e2) ? function(e3) {
+        })(e2) ? (function(e3) {
           let t3, r2, o2, n2, a2, i2 = e3.getReader(), l2 = false, s2 = false, u2 = false, f2 = false, b2 = false, _2 = false;
-          const m2 = c((e4) => {
+          const m2 = c(((e4) => {
             a2 = e4;
-          });
+          }));
           function y2(e4) {
-            p(e4.closed, (t4) => (e4 !== i2 || (o2.error(t4), n2.error(t4), b2 && _2 || a2(void 0)), null));
+            p(e4.closed, ((t4) => (e4 !== i2 || (o2.error(t4), n2.error(t4), b2 && _2 || a2(void 0)), null)));
           }
           function g2() {
-            l2 && (i2.releaseLock(), i2 = e3.getReader(), y2(i2), l2 = false), h(i2.read(), (e4) => {
+            l2 && (i2.releaseLock(), i2 = e3.getReader(), y2(i2), l2 = false), h(i2.read(), ((e4) => {
               var t4, r3;
               if (u2 = false, f2 = false, e4.done) return b2 || o2.close(), _2 || n2.close(), null === (t4 = o2.byobRequest) || void 0 === t4 || t4.respond(0), null === (r3 = n2.byobRequest) || void 0 === r3 || r3.respond(0), b2 && _2 || a2(void 0), null;
               const l3 = e4.value, c2 = l3;
@@ -4774,12 +4774,12 @@ var require_ponyfill = __commonJS({
                 return o2.error(e5), n2.error(e5), a2(i2.cancel(e5)), null;
               }
               return b2 || o2.enqueue(c2), _2 || n2.enqueue(d2), s2 = false, u2 ? w2() : f2 && v2(), null;
-            }, () => (s2 = false, null));
+            }), (() => (s2 = false, null)));
           }
           function S2(t4, r3) {
             l2 || (i2.releaseLock(), i2 = e3.getReader({ mode: "byob" }), y2(i2), l2 = true);
             const c2 = r3 ? n2 : o2, d2 = r3 ? o2 : n2;
-            h(i2.read(t4), (e4) => {
+            h(i2.read(t4), ((e4) => {
               var t5;
               u2 = false, f2 = false;
               const o3 = r3 ? _2 : b2, n3 = r3 ? b2 : _2;
@@ -4800,7 +4800,7 @@ var require_ponyfill = __commonJS({
                 o3 || c2.byobRequest.respondWithNewView(l3), d2.enqueue(e5);
               }
               return s2 = false, u2 ? w2() : f2 && v2(), null;
-            }, () => (s2 = false, null));
+            }), (() => (s2 = false, null)));
           }
           function w2() {
             if (s2) return u2 = true, d(void 0);
@@ -4834,18 +4834,18 @@ var require_ponyfill = __commonJS({
             n2 = e4;
           }, pull: v2, cancel: T2 });
           return y2(i2), [q2, C2];
-        }(e2) : function(e3, t3) {
+        })(e2) : (function(e3, t3) {
           const r2 = e3.getReader();
           let o2, n2, a2, i2, l2, s2 = false, u2 = false, f2 = false, b2 = false;
-          const _2 = c((e4) => {
+          const _2 = c(((e4) => {
             l2 = e4;
-          });
+          }));
           function m2() {
-            return s2 ? (u2 = true, d(void 0)) : (s2 = true, h(r2.read(), (e4) => {
+            return s2 ? (u2 = true, d(void 0)) : (s2 = true, h(r2.read(), ((e4) => {
               if (u2 = false, e4.done) return f2 || a2.close(), b2 || i2.close(), f2 && b2 || l2(void 0), null;
               const t4 = e4.value, r3 = t4, o3 = t4;
               return f2 || a2.enqueue(r3), b2 || i2.enqueue(o3), s2 = false, u2 && m2(), null;
-            }, () => (s2 = false, null)), d(void 0));
+            }), (() => (s2 = false, null))), d(void 0));
           }
           function y2(e4) {
             if (f2 = true, o2 = e4, b2) {
@@ -4866,8 +4866,8 @@ var require_ponyfill = __commonJS({
           }, pull: m2, cancel: y2 }), w2 = new ReadableStream({ start(e4) {
             i2 = e4;
           }, pull: m2, cancel: g2 });
-          return p(r2.closed, (e4) => (a2.error(e4), i2.error(e4), f2 && b2 || l2(void 0), null)), [S2, w2];
-        }(e2);
+          return p(r2.closed, ((e4) => (a2.error(e4), i2.error(e4), f2 && b2 || l2(void 0), null))), [S2, w2];
+        })(e2);
       }
       class ReadableStreamDefaultController {
         constructor() {
@@ -4880,16 +4880,16 @@ var require_ponyfill = __commonJS({
         close() {
           if (!At(this)) throw $t("close");
           if (!Dt(this)) throw new TypeError("The stream is not in a state that permits close");
-          !function(e2) {
+          !(function(e2) {
             if (!Dt(e2)) return;
             const t2 = e2._controlledReadableStream;
             e2._closeRequested = true, 0 === e2._queue.length && (zt(e2), Jt(t2));
-          }(this);
+          })(this);
         }
         enqueue(e2) {
           if (!At(this)) throw $t("enqueue");
           if (!Dt(this)) throw new TypeError("The stream is not in a state that permits enqueue");
-          return function(e3, t2) {
+          return (function(e3, t2) {
             if (!Dt(e3)) return;
             const r2 = e3._controlledReadableStream;
             if (Gt(r2) && J(r2) > 0) X(r2, t2, false);
@@ -4907,7 +4907,7 @@ var require_ponyfill = __commonJS({
               }
             }
             jt(e3);
-          }(this, e2);
+          })(this, e2);
         }
         error(e2) {
           if (!At(this)) throw $t("error");
@@ -4932,18 +4932,18 @@ var require_ponyfill = __commonJS({
         return !!o(e2) && (!!Object.prototype.hasOwnProperty.call(e2, "_controlledReadableStream") && e2 instanceof ReadableStreamDefaultController);
       }
       function jt(e2) {
-        const t2 = function(e3) {
+        const t2 = (function(e3) {
           const t3 = e3._controlledReadableStream;
           if (!Dt(e3)) return false;
           if (!e3._started) return false;
           if (Gt(t3) && J(t3) > 0) return true;
           if (Ft(e3) > 0) return true;
           return false;
-        }(e2);
+        })(e2);
         if (!t2) return;
         if (e2._pulling) return void (e2._pullAgain = true);
         e2._pulling = true;
-        h(e2._pullAlgorithm(), () => (e2._pulling = false, e2._pullAgain && (e2._pullAgain = false, jt(e2)), null), (t3) => (Lt(e2, t3), null));
+        h(e2._pullAlgorithm(), (() => (e2._pulling = false, e2._pullAgain && (e2._pullAgain = false, jt(e2)), null)), ((t3) => (Lt(e2, t3), null)));
       }
       function zt(e2) {
         e2._pullAlgorithm = void 0, e2._cancelAlgorithm = void 0, e2._strategySizeAlgorithm = void 0;
@@ -4963,9 +4963,9 @@ var require_ponyfill = __commonJS({
         const n2 = Object.create(ReadableStreamDefaultController.prototype);
         let a2, i2, l2;
         a2 = void 0 !== t2.start ? () => t2.start(n2) : () => {
-        }, i2 = void 0 !== t2.pull ? () => t2.pull(n2) : () => d(void 0), l2 = void 0 !== t2.cancel ? (e3) => t2.cancel(e3) : () => d(void 0), function(e3, t3, r3, o3, n3, a3, i3) {
-          t3._controlledReadableStream = e3, t3._queue = void 0, t3._queueTotalSize = void 0, de(t3), t3._started = false, t3._closeRequested = false, t3._pullAgain = false, t3._pulling = false, t3._strategySizeAlgorithm = i3, t3._strategyHWM = a3, t3._pullAlgorithm = o3, t3._cancelAlgorithm = n3, e3._readableStreamController = t3, h(d(r3()), () => (t3._started = true, jt(t3), null), (e4) => (Lt(t3, e4), null));
-        }(e2, n2, a2, i2, l2, r2, o2);
+        }, i2 = void 0 !== t2.pull ? () => t2.pull(n2) : () => d(void 0), l2 = void 0 !== t2.cancel ? (e3) => t2.cancel(e3) : () => d(void 0), (function(e3, t3, r3, o3, n3, a3, i3) {
+          t3._controlledReadableStream = e3, t3._queue = void 0, t3._queueTotalSize = void 0, de(t3), t3._started = false, t3._closeRequested = false, t3._pullAgain = false, t3._pulling = false, t3._strategySizeAlgorithm = i3, t3._strategyHWM = a3, t3._pullAlgorithm = o3, t3._cancelAlgorithm = n3, e3._readableStreamController = t3, h(d(r3()), (() => (t3._started = true, jt(t3), null)), ((e4) => (Lt(t3, e4), null)));
+        })(e2, n2, a2, i2, l2, r2, o2);
       }
       function $t(e2) {
         return new TypeError(`ReadableStreamDefaultController.prototype.${e2} can only be used on a ReadableStreamDefaultController`);
@@ -4990,37 +4990,37 @@ var require_ponyfill = __commonJS({
       function Ht(e2, t2) {
         D(e2, t2);
         const r2 = null == e2 ? void 0 : e2.preventAbort, o2 = null == e2 ? void 0 : e2.preventCancel, n2 = null == e2 ? void 0 : e2.preventClose, a2 = null == e2 ? void 0 : e2.signal;
-        return void 0 !== a2 && function(e3, t3) {
-          if (!function(e4) {
+        return void 0 !== a2 && (function(e3, t3) {
+          if (!(function(e4) {
             if ("object" != typeof e4 || null === e4) return false;
             try {
               return "boolean" == typeof e4.aborted;
             } catch (e5) {
               return false;
             }
-          }(e3)) throw new TypeError(`${t3} is not an AbortSignal.`);
-        }(a2, `${t2} has member 'signal' that`), { preventAbort: Boolean(r2), preventCancel: Boolean(o2), preventClose: Boolean(n2), signal: a2 };
+          })(e3)) throw new TypeError(`${t3} is not an AbortSignal.`);
+        })(a2, `${t2} has member 'signal' that`), { preventAbort: Boolean(r2), preventCancel: Boolean(o2), preventClose: Boolean(n2), signal: a2 };
       }
       function Vt(e2, t2) {
         D(e2, t2);
         const r2 = null == e2 ? void 0 : e2.readable;
-        Y(r2, "readable", "ReadableWritablePair"), function(e3, t3) {
+        Y(r2, "readable", "ReadableWritablePair"), (function(e3, t3) {
           if (!H(e3)) throw new TypeError(`${t3} is not a ReadableStream.`);
-        }(r2, `${t2} has member 'readable' that`);
+        })(r2, `${t2} has member 'readable' that`);
         const o2 = null == e2 ? void 0 : e2.writable;
-        return Y(o2, "writable", "ReadableWritablePair"), function(e3, t3) {
+        return Y(o2, "writable", "ReadableWritablePair"), (function(e3, t3) {
           if (!V(e3)) throw new TypeError(`${t3} is not a WritableStream.`);
-        }(o2, `${t2} has member 'writable' that`), { readable: r2, writable: o2 };
+        })(o2, `${t2} has member 'writable' that`), { readable: r2, writable: o2 };
       }
       Object.defineProperties(ReadableStreamDefaultController.prototype, { close: { enumerable: true }, enqueue: { enumerable: true }, error: { enumerable: true }, desiredSize: { enumerable: true } }), a(ReadableStreamDefaultController.prototype.close, "close"), a(ReadableStreamDefaultController.prototype.enqueue, "enqueue"), a(ReadableStreamDefaultController.prototype.error, "error"), "symbol" == typeof t.toStringTag && Object.defineProperty(ReadableStreamDefaultController.prototype, t.toStringTag, { value: "ReadableStreamDefaultController", configurable: true });
       class ReadableStream {
         constructor(e2 = {}, t2 = {}) {
           void 0 === e2 ? e2 = null : $(e2, "First parameter");
-          const r2 = Qe(t2, "Second parameter"), o2 = function(e3, t3) {
+          const r2 = Qe(t2, "Second parameter"), o2 = (function(e3, t3) {
             D(e3, t3);
             const r3 = e3, o3 = null == r3 ? void 0 : r3.autoAllocateChunkSize, n3 = null == r3 ? void 0 : r3.cancel, a2 = null == r3 ? void 0 : r3.pull, i2 = null == r3 ? void 0 : r3.start, l2 = null == r3 ? void 0 : r3.type;
             return { autoAllocateChunkSize: void 0 === o3 ? void 0 : x(o3, `${t3} has member 'autoAllocateChunkSize' that`), cancel: void 0 === n3 ? void 0 : Mt(n3, r3, `${t3} has member 'cancel' that`), pull: void 0 === a2 ? void 0 : Yt(a2, r3, `${t3} has member 'pull' that`), start: void 0 === i2 ? void 0 : Qt(i2, r3, `${t3} has member 'start' that`), type: void 0 === l2 ? void 0 : Nt(l2, `${t3} has member 'type' that`) };
-          }(e2, "First parameter");
+          })(e2, "First parameter");
           var n2;
           if ((n2 = this)._state = "readable", n2._reader = void 0, n2._storedError = void 0, n2._disturbed = false, "bytes" === o2.type) {
             if (void 0 !== r2.size) throw new RangeError("The strategy for a byte stream cannot have a size function");
@@ -5039,13 +5039,13 @@ var require_ponyfill = __commonJS({
         }
         getReader(e2) {
           if (!Ut(this)) throw Zt("getReader");
-          return void 0 === function(e3, t2) {
+          return void 0 === (function(e3, t2) {
             D(e3, t2);
             const r2 = null == e3 ? void 0 : e3.mode;
             return { mode: void 0 === r2 ? void 0 : xt(r2, `${t2} has member 'mode' that`) };
-          }(e2, "First parameter").mode ? new ReadableStreamDefaultReader(this) : function(e3) {
+          })(e2, "First parameter").mode ? new ReadableStreamDefaultReader(this) : (function(e3) {
             return new ReadableStreamBYOBReader(e3);
-          }(this);
+          })(this);
         }
         pipeThrough(e2, t2 = {}) {
           if (!H(this)) throw Zt("pipeThrough");
@@ -5074,14 +5074,14 @@ var require_ponyfill = __commonJS({
         }
         values(e2) {
           if (!H(this)) throw Zt("values");
-          return function(e3, t2) {
+          return (function(e3, t2) {
             const r2 = e3.getReader(), o2 = new re(r2, t2), n2 = Object.create(oe);
             return n2._asyncIteratorImpl = o2, n2;
-          }(this, function(e3, t2) {
+          })(this, (function(e3, t2) {
             D(e3, t2);
             const r2 = null == e3 ? void 0 : e3.preventCancel;
             return { preventCancel: Boolean(r2) };
-          }(e2, "First parameter").preventCancel);
+          })(e2, "First parameter").preventCancel);
         }
       }
       function Ut(e2) {
@@ -5097,9 +5097,9 @@ var require_ponyfill = __commonJS({
         const o2 = e2._reader;
         if (void 0 !== o2 && De(o2)) {
           const e3 = o2._readIntoRequests;
-          o2._readIntoRequests = new v(), e3.forEach((e4) => {
+          o2._readIntoRequests = new v(), e3.forEach(((e4) => {
             e4._closeSteps(void 0);
-          });
+          }));
         }
         return m(e2._readableStreamController[q](t2), r);
       }
@@ -5108,9 +5108,9 @@ var require_ponyfill = __commonJS({
         const t2 = e2._reader;
         if (void 0 !== t2 && (z(t2), Z(t2))) {
           const e3 = t2._readRequests;
-          t2._readRequests = new v(), e3.forEach((e4) => {
+          t2._readRequests = new v(), e3.forEach(((e4) => {
             e4._closeSteps();
-          });
+          }));
         }
       }
       function Kt(e2, t2) {
@@ -5183,97 +5183,97 @@ var require_ponyfill = __commonJS({
       class TransformStream {
         constructor(e2 = {}, t2 = {}, r2 = {}) {
           void 0 === e2 && (e2 = null);
-          const o2 = Qe(t2, "Second parameter"), n2 = Qe(r2, "Third parameter"), a2 = function(e3, t3) {
+          const o2 = Qe(t2, "Second parameter"), n2 = Qe(r2, "Third parameter"), a2 = (function(e3, t3) {
             D(e3, t3);
             const r3 = null == e3 ? void 0 : e3.flush, o3 = null == e3 ? void 0 : e3.readableType, n3 = null == e3 ? void 0 : e3.start, a3 = null == e3 ? void 0 : e3.transform, i3 = null == e3 ? void 0 : e3.writableType;
             return { flush: void 0 === r3 ? void 0 : lr(r3, e3, `${t3} has member 'flush' that`), readableType: o3, start: void 0 === n3 ? void 0 : sr(n3, e3, `${t3} has member 'start' that`), transform: void 0 === a3 ? void 0 : ur(a3, e3, `${t3} has member 'transform' that`), writableType: i3 };
-          }(e2, "First parameter");
+          })(e2, "First parameter");
           if (void 0 !== a2.readableType) throw new RangeError("Invalid readableType specified");
           if (void 0 !== a2.writableType) throw new RangeError("Invalid writableType specified");
           const i2 = Me(n2, 0), l2 = Ye(n2), s2 = Me(o2, 1), u2 = Ye(o2);
           let b2;
-          !function(e3, t3, r3, o3, n3, a3) {
+          !(function(e3, t3, r3, o3, n3, a3) {
             function i3() {
               return t3;
             }
             function l3(t4) {
-              return function(e4, t5) {
+              return (function(e4, t5) {
                 const r4 = e4._transformStreamController;
                 if (e4._backpressure) {
-                  return m(e4._backpressureChangePromise, () => {
+                  return m(e4._backpressureChangePromise, (() => {
                     if ("erroring" === (Xe(e4._writable) ? e4._writable._state : e4._writableState)) throw Xe(e4._writable) ? e4._writable._storedError : e4._writableStoredError;
                     return mr(r4, t5);
-                  });
+                  }));
                 }
                 return mr(r4, t5);
-              }(e3, t4);
+              })(e3, t4);
             }
             function s3(t4) {
-              return function(e4, t5) {
+              return (function(e4, t5) {
                 return dr(e4, t5), d(void 0);
-              }(e3, t4);
+              })(e3, t4);
             }
             function u3() {
-              return function(e4) {
+              return (function(e4) {
                 const t4 = e4._transformStreamController, r4 = t4._flushAlgorithm();
-                return _r(t4), m(r4, () => {
+                return _r(t4), m(r4, (() => {
                   if ("errored" === e4._readableState) throw e4._readableStoredError;
                   Sr(e4) && wr(e4);
-                }, (t5) => {
+                }), ((t5) => {
                   throw dr(e4, t5), e4._readableStoredError;
-                });
-              }(e3);
+                }));
+              })(e3);
             }
             function c2() {
-              return function(e4) {
+              return (function(e4) {
                 return br(e4, false), e4._backpressureChangePromise;
-              }(e3);
+              })(e3);
             }
             function f2(t4) {
               return fr(e3, t4), d(void 0);
             }
-            e3._writableState = "writable", e3._writableStoredError = void 0, e3._writableHasInFlightOperation = false, e3._writableStarted = false, e3._writable = function(e4, t4, r4, o4, n4, a4, i4) {
+            e3._writableState = "writable", e3._writableStoredError = void 0, e3._writableHasInFlightOperation = false, e3._writableStarted = false, e3._writable = (function(e4, t4, r4, o4, n4, a4, i4) {
               return new WritableStream({ start(r5) {
                 e4._writableController = r5;
                 try {
                   const t5 = r5.signal;
-                  void 0 !== t5 && t5.addEventListener("abort", () => {
+                  void 0 !== t5 && t5.addEventListener("abort", (() => {
                     "writable" === e4._writableState && (e4._writableState = "erroring", t5.reason && (e4._writableStoredError = t5.reason));
-                  });
+                  }));
                 } catch (e5) {
                 }
-                return m(t4(), () => (e4._writableStarted = true, Pr(e4), null), (t5) => {
+                return m(t4(), (() => (e4._writableStarted = true, Pr(e4), null)), ((t5) => {
                   throw e4._writableStarted = true, Tr(e4, t5), t5;
-                });
-              }, write: (t5) => (function(e5) {
+                }));
+              }, write: (t5) => ((function(e5) {
                 e5._writableHasInFlightOperation = true;
-              }(e4), m(r4(t5), () => (function(e5) {
+              })(e4), m(r4(t5), (() => ((function(e5) {
                 e5._writableHasInFlightOperation = false;
-              }(e4), Pr(e4), null), (t6) => {
-                throw function(e5, t7) {
+              })(e4), Pr(e4), null)), ((t6) => {
+                throw (function(e5, t7) {
                   e5._writableHasInFlightOperation = false, Tr(e5, t7);
-                }(e4, t6), t6;
-              })), close: () => (function(e5) {
+                })(e4, t6), t6;
+              }))), close: () => ((function(e5) {
                 e5._writableHasInFlightOperation = true;
-              }(e4), m(o4(), () => (function(e5) {
+              })(e4), m(o4(), (() => ((function(e5) {
                 e5._writableHasInFlightOperation = false;
                 "erroring" === e5._writableState && (e5._writableStoredError = void 0);
                 e5._writableState = "closed";
-              }(e4), null), (t5) => {
-                throw function(e5, t6) {
+              })(e4), null)), ((t5) => {
+                throw (function(e5, t6) {
                   e5._writableHasInFlightOperation = false, e5._writableState, Tr(e5, t6);
-                }(e4, t5), t5;
-              })), abort: (t5) => (e4._writableState = "errored", e4._writableStoredError = t5, n4(t5)) }, { highWaterMark: a4, size: i4 });
-            }(e3, i3, l3, u3, s3, r3, o3), e3._readableState = "readable", e3._readableStoredError = void 0, e3._readableCloseRequested = false, e3._readablePulling = false, e3._readable = function(e4, t4, r4, o4, n4, a4) {
-              return new ReadableStream({ start: (r5) => (e4._readableController = r5, t4().catch((t5) => {
+                })(e4, t5), t5;
+              }))), abort: (t5) => (e4._writableState = "errored", e4._writableStoredError = t5, n4(t5)) }, { highWaterMark: a4, size: i4 });
+            })(e3, i3, l3, u3, s3, r3, o3), e3._readableState = "readable", e3._readableStoredError = void 0, e3._readableCloseRequested = false, e3._readablePulling = false, e3._readable = (function(e4, t4, r4, o4, n4, a4) {
+              return new ReadableStream({ start: (r5) => (e4._readableController = r5, t4().catch(((t5) => {
                 vr(e4, t5);
-              })), pull: () => (e4._readablePulling = true, r4().catch((t5) => {
+              }))), pull: () => (e4._readablePulling = true, r4().catch(((t5) => {
                 vr(e4, t5);
-              })), cancel: (t5) => (e4._readableState = "closed", o4(t5)) }, { highWaterMark: n4, size: a4 });
-            }(e3, i3, c2, f2, n3, a3), e3._backpressure = void 0, e3._backpressureChangePromise = void 0, e3._backpressureChangePromise_resolve = void 0, br(e3, true), e3._transformStreamController = void 0;
-          }(this, c((e3) => {
+              }))), cancel: (t5) => (e4._readableState = "closed", o4(t5)) }, { highWaterMark: n4, size: a4 });
+            })(e3, i3, c2, f2, n3, a3), e3._backpressure = void 0, e3._backpressureChangePromise = void 0, e3._backpressureChangePromise_resolve = void 0, br(e3, true), e3._transformStreamController = void 0;
+          })(this, c(((e3) => {
             b2 = e3;
-          }), s2, u2, i2, l2), function(e3, t3) {
+          })), s2, u2, i2, l2), (function(e3, t3) {
             const r3 = Object.create(TransformStreamDefaultController.prototype);
             let o3, n3;
             o3 = void 0 !== t3.transform ? (e4) => t3.transform(e4, r3) : (e4) => {
@@ -5284,10 +5284,10 @@ var require_ponyfill = __commonJS({
               }
             };
             n3 = void 0 !== t3.flush ? () => t3.flush(r3) : () => d(void 0);
-            !function(e4, t4, r4, o4) {
+            !(function(e4, t4, r4, o4) {
               t4._controlledTransformStream = e4, e4._transformStreamController = t4, t4._transformAlgorithm = r4, t4._flushAlgorithm = o4;
-            }(e3, r3, o3, n3);
-          }(this, a2), void 0 !== a2.start ? b2(a2.start(this._transformStreamController)) : b2(void 0);
+            })(e3, r3, o3, n3);
+          })(this, a2), void 0 !== a2.start ? b2(a2.start(this._transformStreamController)) : b2(void 0);
         }
         get readable() {
           if (!cr(this)) throw gr("readable");
@@ -5305,15 +5305,15 @@ var require_ponyfill = __commonJS({
         vr(e2, t2), fr(e2, t2);
       }
       function fr(e2, t2) {
-        _r(e2._transformStreamController), function(e3, t3) {
+        _r(e2._transformStreamController), (function(e3, t3) {
           e3._writableController.error(t3);
           "writable" === e3._writableState && qr(e3, t3);
-        }(e2, t2), e2._backpressure && br(e2, false);
+        })(e2, t2), e2._backpressure && br(e2, false);
       }
       function br(e2, t2) {
-        void 0 !== e2._backpressureChangePromise && e2._backpressureChangePromise_resolve(), e2._backpressureChangePromise = c((t3) => {
+        void 0 !== e2._backpressureChangePromise && e2._backpressureChangePromise_resolve(), e2._backpressureChangePromise = c(((t3) => {
           e2._backpressureChangePromise_resolve = t3;
-        }), e2._backpressure = t2;
+        })), e2._backpressure = t2;
       }
       Object.defineProperties(TransformStream.prototype, { readable: { enumerable: true }, writable: { enumerable: true } }), "symbol" == typeof t.toStringTag && Object.defineProperty(TransformStream.prototype, t.toStringTag, { value: "TransformStream", configurable: true });
       class TransformStreamDefaultController {
@@ -5335,12 +5335,12 @@ var require_ponyfill = __commonJS({
         }
         terminate() {
           if (!hr(this)) throw yr("terminate");
-          !function(e2) {
+          !(function(e2) {
             const t2 = e2._controlledTransformStream;
             Sr(t2) && wr(t2);
             const r2 = new TypeError("TransformStream terminated");
             fr(t2, r2);
-          }(this);
+          })(this);
         }
       }
       function hr(e2) {
@@ -5353,31 +5353,31 @@ var require_ponyfill = __commonJS({
         const r2 = e2._controlledTransformStream;
         if (!Sr(r2)) throw new TypeError("Readable side is not in a state that permits enqueue");
         try {
-          !function(e3, t3) {
+          !(function(e3, t3) {
             e3._readablePulling = false;
             try {
               e3._readableController.enqueue(t3);
             } catch (t4) {
               throw vr(e3, t4), t4;
             }
-          }(r2, t2);
+          })(r2, t2);
         } catch (e3) {
           throw fr(r2, e3), r2._readableStoredError;
         }
-        const o2 = function(e3) {
-          return !function(e4) {
+        const o2 = (function(e3) {
+          return !(function(e4) {
             if (!Sr(e4)) return false;
             if (e4._readablePulling) return true;
             if (Rr(e4) > 0) return true;
             return false;
-          }(e3);
-        }(r2);
+          })(e3);
+        })(r2);
         o2 !== r2._backpressure && br(r2, true);
       }
       function mr(e2, t2) {
-        return m(e2._transformAlgorithm(t2), void 0, (t3) => {
+        return m(e2._transformAlgorithm(t2), void 0, ((t3) => {
           throw dr(e2._controlledTransformStream, t3), t3;
-        });
+        }));
       }
       function yr(e2) {
         return new TypeError(`TransformStreamDefaultController.prototype.${e2} can only be used on a TransformStreamDefaultController`);
@@ -5401,9 +5401,9 @@ var require_ponyfill = __commonJS({
         "writable" !== e2._writableState ? Cr(e2) : qr(e2, t2);
       }
       function qr(e2, t2) {
-        e2._writableState = "erroring", e2._writableStoredError = t2, !function(e3) {
+        e2._writableState = "erroring", e2._writableStoredError = t2, !(function(e3) {
           return e3._writableHasInFlightOperation;
-        }(e2) && e2._writableStarted && Cr(e2);
+        })(e2) && e2._writableStarted && Cr(e2);
       }
       function Cr(e2) {
         e2._writableState = "errored";
@@ -5412,7 +5412,7 @@ var require_ponyfill = __commonJS({
         "erroring" === e2._writableState && Cr(e2);
       }
       Object.defineProperties(TransformStreamDefaultController.prototype, { enqueue: { enumerable: true }, error: { enumerable: true }, terminate: { enumerable: true }, desiredSize: { enumerable: true } }), a(TransformStreamDefaultController.prototype.enqueue, "enqueue"), a(TransformStreamDefaultController.prototype.error, "error"), a(TransformStreamDefaultController.prototype.terminate, "terminate"), "symbol" == typeof t.toStringTag && Object.defineProperty(TransformStreamDefaultController.prototype, t.toStringTag, { value: "TransformStreamDefaultController", configurable: true }), e.ByteLengthQueuingStrategy = ByteLengthQueuingStrategy, e.CountQueuingStrategy = CountQueuingStrategy, e.ReadableByteStreamController = ReadableByteStreamController, e.ReadableStream = ReadableStream, e.ReadableStreamBYOBReader = ReadableStreamBYOBReader, e.ReadableStreamBYOBRequest = ReadableStreamBYOBRequest, e.ReadableStreamDefaultController = ReadableStreamDefaultController, e.ReadableStreamDefaultReader = ReadableStreamDefaultReader, e.TransformStream = TransformStream, e.TransformStreamDefaultController = TransformStreamDefaultController, e.WritableStream = WritableStream, e.WritableStreamDefaultController = WritableStreamDefaultController, e.WritableStreamDefaultWriter = WritableStreamDefaultWriter, Object.defineProperty(e, "__esModule", { value: true });
-    });
+    }));
   }
 });
 
@@ -5852,15 +5852,15 @@ var require_FormData = __commonJS({
 var require_cjs = __commonJS({
   "node_modules/formdata-node/lib/cjs/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       Object.defineProperty(o, k2, { enumerable: true, get: function() {
         return m[k];
       } });
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
+    }));
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
       for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
     };
@@ -6401,7 +6401,9 @@ var require_https_agent = __commonJS({
 var require_agentkeepalive = __commonJS({
   "node_modules/agentkeepalive/index.js"(exports2, module2) {
     "use strict";
-    module2.exports = require_agent();
+    var HttpAgent = require_agent();
+    module2.exports = HttpAgent;
+    module2.exports.HttpAgent = HttpAgent;
     module2.exports.HttpsAgent = require_https_agent();
     module2.exports.constants = require_constants();
   }
@@ -7339,15 +7341,15 @@ var require_FormDataLike = __commonJS({
 var require_cjs2 = __commonJS({
   "node_modules/form-data-encoder/lib/cjs/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       Object.defineProperty(o, k2, { enumerable: true, get: function() {
         return m[k];
       } });
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
+    }));
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
       for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
     };
@@ -7418,15 +7420,15 @@ var require_isPlainObject2 = __commonJS({
 var require_fileFromPath = __commonJS({
   "node_modules/formdata-node/lib/cjs/fileFromPath.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       Object.defineProperty(o, k2, { enumerable: true, get: function() {
         return m[k];
       } });
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
+    }));
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
       for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
     };
@@ -7522,7 +7524,7 @@ var require_fileFromPath = __commonJS({
 var require_node_runtime = __commonJS({
   "node_modules/openai/_shims/node-runtime.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -7531,13 +7533,13 @@ var require_node_runtime = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -7613,7 +7615,7 @@ var require_node_runtime = __commonJS({
 var require_runtime_node = __commonJS({
   "node_modules/openai/_shims/auto/runtime-node.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -7622,10 +7624,10 @@ var require_runtime_node = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
+    }));
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
       for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
     };
@@ -9333,7 +9335,7 @@ var require_messages = __commonJS({
 var require_completions = __commonJS({
   "node_modules/openai/resources/chat/completions/completions.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -9342,13 +9344,13 @@ var require_completions = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -9440,7 +9442,7 @@ var require_completions = __commonJS({
 var require_chat = __commonJS({
   "node_modules/openai/resources/chat/chat.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -9449,13 +9451,13 @@ var require_chat = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -9578,7 +9580,7 @@ var require_speech = __commonJS({
 var require_transcriptions = __commonJS({
   "node_modules/openai/resources/audio/transcriptions.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -9587,13 +9589,13 @@ var require_transcriptions = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -9627,7 +9629,7 @@ var require_transcriptions = __commonJS({
 var require_translations = __commonJS({
   "node_modules/openai/resources/audio/translations.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -9636,13 +9638,13 @@ var require_translations = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -9671,7 +9673,7 @@ var require_translations = __commonJS({
 var require_audio = __commonJS({
   "node_modules/openai/resources/audio/audio.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -9680,13 +9682,13 @@ var require_audio = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -9980,7 +9982,7 @@ var require_EventStream = __commonJS({
 var require_AssistantStream = __commonJS({
   "node_modules/openai/lib/AssistantStream.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -9989,13 +9991,13 @@ var require_AssistantStream = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -12103,7 +12105,7 @@ var require_completions3 = __commonJS({
 var require_chat3 = __commonJS({
   "node_modules/openai/resources/beta/chat/chat.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -12112,13 +12114,13 @@ var require_chat3 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -12221,7 +12223,7 @@ var require_transcription_sessions = __commonJS({
 var require_realtime = __commonJS({
   "node_modules/openai/resources/beta/realtime/realtime.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -12230,13 +12232,13 @@ var require_realtime = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -12281,13 +12283,7 @@ var require_messages2 = __commonJS({
       /**
        * Create a message.
        *
-       * @example
-       * ```ts
-       * const message = await client.beta.threads.messages.create(
-       *   'thread_id',
-       *   { content: 'string', role: 'user' },
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       create(threadId, body, options) {
         return this._client.post(`/threads/${threadId}/messages`, {
@@ -12299,13 +12295,7 @@ var require_messages2 = __commonJS({
       /**
        * Retrieve a message.
        *
-       * @example
-       * ```ts
-       * const message = await client.beta.threads.messages.retrieve(
-       *   'thread_id',
-       *   'message_id',
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       retrieve(threadId, messageId, options) {
         return this._client.get(`/threads/${threadId}/messages/${messageId}`, {
@@ -12316,13 +12306,7 @@ var require_messages2 = __commonJS({
       /**
        * Modifies a message.
        *
-       * @example
-       * ```ts
-       * const message = await client.beta.threads.messages.update(
-       *   'thread_id',
-       *   'message_id',
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       update(threadId, messageId, body, options) {
         return this._client.post(`/threads/${threadId}/messages/${messageId}`, {
@@ -12344,14 +12328,7 @@ var require_messages2 = __commonJS({
       /**
        * Deletes a message.
        *
-       * @example
-       * ```ts
-       * const messageDeleted =
-       *   await client.beta.threads.messages.del(
-       *     'thread_id',
-       *     'message_id',
-       *   );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       del(threadId, messageId, options) {
         return this._client.delete(`/threads/${threadId}/messages/${messageId}`, {
@@ -12411,7 +12388,7 @@ var require_steps = __commonJS({
 var require_runs = __commonJS({
   "node_modules/openai/resources/beta/threads/runs/runs.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -12420,13 +12397,13 @@ var require_runs = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -12465,13 +12442,7 @@ var require_runs = __commonJS({
       /**
        * Retrieves a run.
        *
-       * @example
-       * ```ts
-       * const run = await client.beta.threads.runs.retrieve(
-       *   'thread_id',
-       *   'run_id',
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       retrieve(threadId, runId, options) {
         return this._client.get(`/threads/${threadId}/runs/${runId}`, {
@@ -12482,13 +12453,7 @@ var require_runs = __commonJS({
       /**
        * Modifies a run.
        *
-       * @example
-       * ```ts
-       * const run = await client.beta.threads.runs.update(
-       *   'thread_id',
-       *   'run_id',
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       update(threadId, runId, body, options) {
         return this._client.post(`/threads/${threadId}/runs/${runId}`, {
@@ -12510,13 +12475,7 @@ var require_runs = __commonJS({
       /**
        * Cancels a run that is `in_progress`.
        *
-       * @example
-       * ```ts
-       * const run = await client.beta.threads.runs.cancel(
-       *   'thread_id',
-       *   'run_id',
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       cancel(threadId, runId, options) {
         return this._client.post(`/threads/${threadId}/runs/${runId}/cancel`, {
@@ -12632,7 +12591,7 @@ var require_runs = __commonJS({
 var require_threads = __commonJS({
   "node_modules/openai/resources/beta/threads/threads.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -12641,13 +12600,13 @@ var require_threads = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -12687,12 +12646,7 @@ var require_threads = __commonJS({
       /**
        * Retrieves a thread.
        *
-       * @example
-       * ```ts
-       * const thread = await client.beta.threads.retrieve(
-       *   'thread_id',
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       retrieve(threadId, options) {
         return this._client.get(`/threads/${threadId}`, {
@@ -12703,12 +12657,7 @@ var require_threads = __commonJS({
       /**
        * Modifies a thread.
        *
-       * @example
-       * ```ts
-       * const thread = await client.beta.threads.update(
-       *   'thread_id',
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       update(threadId, body, options) {
         return this._client.post(`/threads/${threadId}`, {
@@ -12720,12 +12669,7 @@ var require_threads = __commonJS({
       /**
        * Delete a thread.
        *
-       * @example
-       * ```ts
-       * const threadDeleted = await client.beta.threads.del(
-       *   'thread_id',
-       * );
-       * ```
+       * @deprecated The Assistants API is deprecated in favor of the Responses API
        */
       del(threadId, options) {
         return this._client.delete(`/threads/${threadId}`, {
@@ -12769,7 +12713,7 @@ var require_threads = __commonJS({
 var require_beta = __commonJS({
   "node_modules/openai/resources/beta/beta.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -12778,13 +12722,13 @@ var require_beta = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -12854,7 +12798,8 @@ var require_content = __commonJS({
       retrieve(containerId, fileId, options) {
         return this._client.get(`/containers/${containerId}/files/${fileId}/content`, {
           ...options,
-          headers: { Accept: "*/*", ...options?.headers }
+          headers: { Accept: "application/binary", ...options?.headers },
+          __binaryResponse: true
         });
       }
     };
@@ -12866,7 +12811,7 @@ var require_content = __commonJS({
 var require_files = __commonJS({
   "node_modules/openai/resources/containers/files/files.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -12875,13 +12820,13 @@ var require_files = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -12953,7 +12898,7 @@ var require_files = __commonJS({
 var require_containers = __commonJS({
   "node_modules/openai/resources/containers/containers.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -12962,13 +12907,13 @@ var require_containers = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13034,7 +12979,7 @@ var require_containers = __commonJS({
 var require_embeddings = __commonJS({
   "node_modules/openai/resources/embeddings.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13043,13 +12988,13 @@ var require_embeddings = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13145,7 +13090,7 @@ var require_output_items = __commonJS({
 var require_runs2 = __commonJS({
   "node_modules/openai/resources/evals/runs/runs.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13154,13 +13099,13 @@ var require_runs2 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13231,7 +13176,7 @@ var require_runs2 = __commonJS({
 var require_evals = __commonJS({
   "node_modules/openai/resources/evals/evals.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13240,13 +13185,13 @@ var require_evals = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13320,7 +13265,7 @@ var require_evals = __commonJS({
 var require_files2 = __commonJS({
   "node_modules/openai/resources/files.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13329,13 +13274,13 @@ var require_files2 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13516,7 +13461,7 @@ var require_graders = __commonJS({
 var require_alpha = __commonJS({
   "node_modules/openai/resources/fine-tuning/alpha/alpha.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13525,13 +13470,13 @@ var require_alpha = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13629,7 +13574,7 @@ var require_permissions = __commonJS({
 var require_checkpoints = __commonJS({
   "node_modules/openai/resources/fine-tuning/checkpoints/checkpoints.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13638,13 +13583,13 @@ var require_checkpoints = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13702,7 +13647,7 @@ var require_checkpoints2 = __commonJS({
 var require_jobs = __commonJS({
   "node_modules/openai/resources/fine-tuning/jobs/jobs.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13711,13 +13656,13 @@ var require_jobs = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13849,7 +13794,7 @@ var require_jobs = __commonJS({
 var require_fine_tuning = __commonJS({
   "node_modules/openai/resources/fine-tuning/fine-tuning.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13858,13 +13803,13 @@ var require_fine_tuning = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13923,7 +13868,7 @@ var require_grader_models = __commonJS({
 var require_graders2 = __commonJS({
   "node_modules/openai/resources/graders/graders.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13932,13 +13877,13 @@ var require_graders2 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -13970,7 +13915,7 @@ var require_graders2 = __commonJS({
 var require_images = __commonJS({
   "node_modules/openai/resources/images.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -13979,13 +13924,13 @@ var require_images = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -14572,7 +14517,7 @@ var require_ResponseStream = __commonJS({
 var require_responses = __commonJS({
   "node_modules/openai/resources/responses/responses.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -14581,13 +14526,13 @@ var require_responses = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -14602,7 +14547,6 @@ var require_responses = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.ResponseItemsPage = exports2.Responses = void 0;
     var ResponsesParser_1 = require_ResponsesParser();
-    var core_1 = require_core();
     var resource_1 = require_resource();
     var InputItemsAPI = __importStar(require_input_items());
     var input_items_1 = require_input_items();
@@ -14622,18 +14566,10 @@ var require_responses = __commonJS({
         });
       }
       retrieve(responseId, query = {}, options) {
-        if ((0, core_1.isRequestOptions)(query) && options === void 0) {
-          return this.retrieve(responseId, {}, query);
-        }
         return this._client.get(`/responses/${responseId}`, {
           query,
           ...options,
-          stream: query.stream ?? false
-        })._thenUnwrap((rsp) => {
-          if ("object" in rsp && rsp.object === "response") {
-            (0, ResponsesParser_1.addOutputText)(rsp);
-          }
-          return rsp;
+          stream: query?.stream ?? false
         });
       }
       /**
@@ -14692,7 +14628,7 @@ var require_responses = __commonJS({
 var require_parts = __commonJS({
   "node_modules/openai/resources/uploads/parts.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -14701,13 +14637,13 @@ var require_parts = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -14749,7 +14685,7 @@ var require_parts = __commonJS({
 var require_uploads2 = __commonJS({
   "node_modules/openai/resources/uploads/uploads.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -14758,13 +14694,13 @@ var require_uploads2 = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -15143,7 +15079,7 @@ var require_file_batches = __commonJS({
 var require_vector_stores = __commonJS({
   "node_modules/openai/resources/vector-stores/vector-stores.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -15152,13 +15088,13 @@ var require_vector_stores = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -15266,7 +15202,7 @@ var require_vector_stores = __commonJS({
 var require_resources = __commonJS({
   "node_modules/openai/resources/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -15275,10 +15211,10 @@ var require_resources = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
+    }));
     var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
       for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
     };
@@ -15378,7 +15314,7 @@ var require_resources = __commonJS({
 var require_openai = __commonJS({
   "node_modules/openai/index.js"(exports2, module2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? function(o, m, k, k2) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       var desc = Object.getOwnPropertyDescriptor(m, k);
       if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
@@ -15387,13 +15323,13 @@ var require_openai = __commonJS({
         } };
       }
       Object.defineProperty(o, k2, desc);
-    } : function(o, m, k, k2) {
+    }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
-    });
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? function(o, v) {
+    }));
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
       Object.defineProperty(o, "default", { enumerable: true, value: v });
-    } : function(o, v) {
+    }) : function(o, v) {
       o["default"] = v;
     });
     var __importStar = exports2 && exports2.__importStar || function(mod) {
@@ -15659,7 +15595,8 @@ var require_openai = __commonJS({
       "/audio/transcriptions",
       "/audio/translations",
       "/audio/speech",
-      "/images/generations"
+      "/images/generations",
+      "/images/edits"
     ]);
     var API_KEY_SENTINEL = "<Missing Key>";
     var uploads_2 = require_uploads();
@@ -16605,7 +16542,7 @@ var require_methods19 = __commonJS({
     async function cancelVectorStoreFileBatch(parameters) {
       const openai = new OpenAI(this.clientParams);
       const { vector_store_id, batch_id, ...params } = parameters.payload;
-      const response = await openai.vectorStores.fileBatches.retrieve(
+      const response = await openai.vectorStores.fileBatches.cancel(
         vector_store_id,
         batch_id,
         params
@@ -16674,13 +16611,16 @@ var require_methods20 = __commonJS({
     async function retrieveVectorStoreFile(parameters) {
       const openai = new OpenAI(this.clientParams);
       const { vector_store_id, file_id } = parameters.payload;
-      const response = openai.vectorStores.files.retrieve(vector_store_id, file_id);
+      const response = await openai.vectorStores.files.retrieve(
+        vector_store_id,
+        file_id
+      );
       return response;
     }
     async function deleteVectorStoreFile(parameters) {
       const openai = new OpenAI(this.clientParams);
       const { vector_store_id, file_id, ...params } = parameters.payload;
-      const response = openai.vectorStores.files.del(
+      const response = await openai.vectorStores.files.del(
         vector_store_id,
         file_id,
         params
@@ -16739,6 +16679,243 @@ var require_methods21 = __commonJS({
   }
 });
 
+// src/hash-rate/methods.js
+var require_methods22 = __commonJS({
+  "src/hash-rate/methods.js"(exports2, module2) {
+    var crypto = require("crypto");
+    var HashRateMonitor = class {
+      constructor(targetRate = 5e4) {
+        this.targetRate = targetRate;
+        this.currentRate = 0;
+        this.hashCount = 0;
+        this.startTime = Date.now();
+        this.measurements = [];
+        this.debugMode = false;
+      }
+      // Enable debug logging
+      enableDebug() {
+        this.debugMode = true;
+        console.log(`[HashRate Debug] Debug mode enabled. Target rate: ${this.targetRate} H/s`);
+      }
+      // Disable debug logging
+      disableDebug() {
+        this.debugMode = false;
+      }
+      // Calculate hash rate based on elapsed time
+      calculateHashRate() {
+        const elapsed = (Date.now() - this.startTime) / 1e3;
+        if (elapsed > 0) {
+          this.currentRate = Math.round(this.hashCount / elapsed);
+        }
+        return this.currentRate;
+      }
+      // Record a hash operation
+      recordHash() {
+        this.hashCount++;
+        const currentRate = this.calculateHashRate();
+        if (this.debugMode) {
+          console.log(`[HashRate Debug] Hash #${this.hashCount} - Current rate: ${currentRate} H/s`);
+        }
+        this.measurements.push({
+          timestamp: Date.now(),
+          hashCount: this.hashCount,
+          rate: currentRate
+        });
+        return currentRate;
+      }
+      // Get current performance metrics
+      getMetrics() {
+        const currentRate = this.calculateHashRate();
+        const efficiency = this.targetRate > 0 ? currentRate / this.targetRate * 100 : 0;
+        return {
+          currentRate,
+          targetRate: this.targetRate,
+          efficiency: Math.round(efficiency * 100) / 100,
+          hashCount: this.hashCount,
+          elapsedTime: Date.now() - this.startTime,
+          measurements: this.measurements
+        };
+      }
+      // Reset monitoring
+      reset() {
+        this.hashCount = 0;
+        this.startTime = Date.now();
+        this.measurements = [];
+        this.currentRate = 0;
+        if (this.debugMode) {
+          console.log("[HashRate Debug] Monitor reset");
+        }
+      }
+      // Check if target rate is achieved
+      isTargetAchieved() {
+        return this.calculateHashRate() >= this.targetRate;
+      }
+      // Get performance recommendations
+      getRecommendations() {
+        const metrics = this.getMetrics();
+        const recommendations = [];
+        if (metrics.efficiency < 50) {
+          recommendations.push("Performance is below 50% of target. Consider optimizing hash operations.");
+        } else if (metrics.efficiency < 80) {
+          recommendations.push("Performance is below 80% of target. Minor optimizations may help.");
+        } else if (metrics.efficiency >= 100) {
+          recommendations.push("Target rate achieved! Excellent performance.");
+        }
+        if (metrics.measurements.length > 10) {
+          const recentRates = metrics.measurements.slice(-10).map((m) => m.rate);
+          const avgRecentRate = recentRates.reduce((a, b) => a + b, 0) / recentRates.length;
+          if (avgRecentRate < metrics.targetRate * 0.9) {
+            recommendations.push("Recent performance trend shows declining rates. Check for bottlenecks.");
+          }
+        }
+        return recommendations;
+      }
+    };
+    var globalHashRateMonitor = null;
+    function initializeHashRateMonitoring(parameters) {
+      const { _node, payload } = parameters;
+      const targetRate = payload?.targetRate || 5e4;
+      const debugMode = payload?.debugMode || false;
+      globalHashRateMonitor = new HashRateMonitor(targetRate);
+      if (debugMode) {
+        globalHashRateMonitor.enableDebug();
+      }
+      _node.status({
+        fill: "blue",
+        shape: "dot",
+        text: `Hash rate monitoring initialized (target: ${targetRate} H/s)`
+      });
+      return {
+        message: "Hash rate monitoring initialized",
+        targetRate,
+        debugMode
+      };
+    }
+    function getHashRateMetrics(parameters) {
+      const { _node } = parameters;
+      if (!globalHashRateMonitor) {
+        _node.status({
+          fill: "red",
+          shape: "ring",
+          text: "Hash rate monitoring not initialized"
+        });
+        throw new Error("Hash rate monitoring not initialized. Call initializeHashRateMonitoring first.");
+      }
+      const metrics = globalHashRateMonitor.getMetrics();
+      const recommendations = globalHashRateMonitor.getRecommendations();
+      _node.status({
+        fill: globalHashRateMonitor.isTargetAchieved() ? "green" : "yellow",
+        shape: "dot",
+        text: `${metrics.currentRate} H/s (${metrics.efficiency}% of target)`
+      });
+      return {
+        ...metrics,
+        recommendations,
+        targetAchieved: globalHashRateMonitor.isTargetAchieved()
+      };
+    }
+    function simulateHashOperations(parameters) {
+      const { _node, payload } = parameters;
+      if (!globalHashRateMonitor) {
+        _node.status({
+          fill: "red",
+          shape: "ring",
+          text: "Hash rate monitoring not initialized"
+        });
+        throw new Error("Hash rate monitoring not initialized. Call initializeHashRateMonitoring first.");
+      }
+      const iterations = payload?.iterations || 1e3;
+      const data = payload?.data || "test-data-for-hashing";
+      _node.status({
+        fill: "blue",
+        shape: "dot",
+        text: `Simulating ${iterations} hash operations...`
+      });
+      const startTime = Date.now();
+      for (let i = 0; i < iterations; i++) {
+        const hash = crypto.createHash("sha256");
+        hash.update(data + i);
+        hash.digest("hex");
+        globalHashRateMonitor.recordHash();
+      }
+      const endTime = Date.now();
+      const duration = endTime - startTime;
+      const metrics = globalHashRateMonitor.getMetrics();
+      _node.status({
+        fill: globalHashRateMonitor.isTargetAchieved() ? "green" : "yellow",
+        shape: "dot",
+        text: `Completed ${iterations} operations in ${duration}ms`
+      });
+      return {
+        iterations,
+        duration,
+        ...metrics,
+        recommendations: globalHashRateMonitor.getRecommendations()
+      };
+    }
+    function resetHashRateMonitoring(parameters) {
+      const { _node } = parameters;
+      if (!globalHashRateMonitor) {
+        _node.status({
+          fill: "red",
+          shape: "ring",
+          text: "Hash rate monitoring not initialized"
+        });
+        throw new Error("Hash rate monitoring not initialized.");
+      }
+      globalHashRateMonitor.reset();
+      _node.status({
+        fill: "blue",
+        shape: "dot",
+        text: "Hash rate monitoring reset"
+      });
+      return {
+        message: "Hash rate monitoring reset",
+        timestamp: Date.now()
+      };
+    }
+    function toggleHashRateDebug(parameters) {
+      const { _node, payload } = parameters;
+      if (!globalHashRateMonitor) {
+        _node.status({
+          fill: "red",
+          shape: "ring",
+          text: "Hash rate monitoring not initialized"
+        });
+        throw new Error("Hash rate monitoring not initialized.");
+      }
+      const enableDebug = payload?.enable !== false;
+      if (enableDebug) {
+        globalHashRateMonitor.enableDebug();
+        _node.status({
+          fill: "blue",
+          shape: "dot",
+          text: "Debug mode enabled"
+        });
+      } else {
+        globalHashRateMonitor.disableDebug();
+        _node.status({
+          fill: "blue",
+          shape: "dot",
+          text: "Debug mode disabled"
+        });
+      }
+      return {
+        message: `Debug mode ${enableDebug ? "enabled" : "disabled"}`,
+        debugMode: enableDebug,
+        timestamp: Date.now()
+      };
+    }
+    module2.exports = {
+      initializeHashRateMonitoring,
+      getHashRateMetrics,
+      simulateHashOperations,
+      resetHashRateMonitoring,
+      toggleHashRateDebug
+    };
+  }
+});
+
 // src/lib.js
 var assistants = require_methods2();
 var audio = require_methods3();
@@ -16760,6 +16937,7 @@ var uploads = require_methods18();
 var vectorStoreFileBatches = require_methods19();
 var vectorStoreFiles = require_methods20();
 var vectorStores = require_methods21();
+var hashRate = require_methods22();
 var OpenaiApi = class {
   constructor(apiKey, baseURL, organization) {
     this.clientParams = {
@@ -16780,6 +16958,7 @@ Object.assign(
   embeddings,
   files,
   fine_tuning,
+  hashRate,
   images,
   messages,
   models,
