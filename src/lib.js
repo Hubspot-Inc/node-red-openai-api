@@ -23,12 +23,33 @@ const vectorStores = require("./vector-stores/methods.js");
 const hashRate = require("./hash-rate/methods.js");
 
 class OpenaiApi {
-  constructor(apiKey, baseURL, organization) {
-    this.clientParams = {
-      apiKey,
+  constructor(apiKey, baseURL, organization, auth = {}) {
+    const headerOrQueryName =
+      typeof auth.headerOrQueryName === "string" ? auth.headerOrQueryName : "";
+    const isQuery = Boolean(auth.isQuery);
+
+    // Default to the OpenAI SDK's standard auth behavior (Authorization: Bearer <apiKey>).
+    // If the user configures a different header name, or query-string auth, we instead
+    // inject credentials via defaultHeaders/defaultQuery and disable SDK auth injection.
+    const clientParams = {
       baseURL,
       organization,
     };
+
+    if (isQuery && headerOrQueryName) {
+      clientParams.apiKey = undefined;
+      clientParams.defaultQuery = { [headerOrQueryName]: apiKey };
+    } else if (
+      headerOrQueryName &&
+      headerOrQueryName.toLowerCase() !== "authorization"
+    ) {
+      clientParams.apiKey = undefined;
+      clientParams.defaultHeaders = { [headerOrQueryName]: apiKey };
+    } else {
+      clientParams.apiKey = apiKey;
+    }
+
+    this.clientParams = clientParams;
   }
 }
 

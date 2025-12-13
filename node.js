@@ -1,6 +1,35 @@
 "use strict";
 const OpenaiApi = require("./lib.js");
 
+function formatClientError(error) {
+  if (!error) return "Unknown error";
+  if (typeof error === "string") return error;
+  if (typeof error !== "object") return String(error);
+
+  const message =
+    error.message ||
+    (error.error && error.error.message) ||
+    "Unexpected error from API";
+
+  const status = error.status;
+  const code = error.code || (error.error && error.error.code);
+  const type = error.type || (error.error && error.error.type);
+  const param = error.param || (error.error && error.error.param);
+  const requestId =
+    (error.headers && (error.headers["x-request-id"] || error.headers["X-Request-Id"])) ||
+    error.request_id ||
+    (error.error && error.error.request_id);
+
+  const meta = [];
+  if (status) meta.push(`status=${status}`);
+  if (code) meta.push(`code=${code}`);
+  if (type) meta.push(`type=${type}`);
+  if (param) meta.push(`param=${param}`);
+  if (requestId) meta.push(`request_id=${requestId}`);
+
+  return meta.length ? `${message} (${meta.join(", ")})` : message;
+}
+
 module.exports = function (RED) {
   class OpenaiApiNode {
     constructor(config) {
@@ -11,14 +40,31 @@ module.exports = function (RED) {
       node.config = config;
 
       node.on("input", function (msg) {
+        if (!node.service) {
+          node.status({
+            fill: "red",
+            shape: "ring",
+            text: "OpenaiApi.status.misconfigured",
+          });
+          node.error("Missing Service Host configuration.", msg);
+          return;
+        }
+
         let clientApiKey = node.service.credentials.secureApiKeyValue || "";
         let clientApiBase = node.service.apiBase;
         let clientOrganization = node.service.organizationId;
+        let clientAuthHeaderOrQueryName =
+          node.service.secureApiKeyHeaderOrQueryName || "Authorization";
+        let clientAuthIsQuery = Boolean(node.service.secureApiKeyIsQuery);
 
         let client = new OpenaiApi(
           clientApiKey,
           clientApiBase,
-          clientOrganization
+          clientOrganization,
+          {
+            headerOrQueryName: clientAuthHeaderOrQueryName,
+            isQuery: clientAuthIsQuery,
+          }
         );
 
         let payload;
@@ -64,11 +110,23 @@ module.exports = function (RED) {
                 shape: "ring",
                 text: "node-red:common.status.error",
               });
-              let errorMessage = error.message;
+
+              const errorMessage = formatClientError(error);
+              msg.openaiApiError = {
+                message: errorMessage,
+                status: error && typeof error === "object" ? error.status : undefined,
+                code: error && typeof error === "object" ? error.code : undefined,
+                type: error && typeof error === "object" ? error.type : undefined,
+              };
               node.error(errorMessage, msg);
             });
         } else {
-          console.error(`Function ${serviceName} does not exist on client.`);
+          node.status({
+            fill: "red",
+            shape: "ring",
+            text: "OpenaiApi.status.misconfigured",
+          });
+          node.error(`Method "${serviceName}" does not exist on client.`, msg);
         }
       });
     }
