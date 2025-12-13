@@ -16939,12 +16939,23 @@ var vectorStoreFiles = require_methods20();
 var vectorStores = require_methods21();
 var hashRate = require_methods22();
 var OpenaiApi = class {
-  constructor(apiKey, baseURL, organization) {
-    this.clientParams = {
-      apiKey,
+  constructor(apiKey, baseURL, organization, auth = {}) {
+    const headerOrQueryName = typeof auth.headerOrQueryName === "string" ? auth.headerOrQueryName : "";
+    const isQuery = Boolean(auth.isQuery);
+    const clientParams = {
       baseURL,
       organization
     };
+    if (isQuery && headerOrQueryName) {
+      clientParams.apiKey = void 0;
+      clientParams.defaultQuery = { [headerOrQueryName]: apiKey };
+    } else if (headerOrQueryName && headerOrQueryName.toLowerCase() !== "authorization") {
+      clientParams.apiKey = void 0;
+      clientParams.defaultHeaders = { [headerOrQueryName]: apiKey };
+    } else {
+      clientParams.apiKey = apiKey;
+    }
+    this.clientParams = clientParams;
   }
 };
 Object.assign(

@@ -13,7 +13,8 @@
         },
         "status": {
             "requesting": "requesting",
-            "streaming": "streaming"
+            "streaming": "streaming",
+            "misconfigured": "misconfigured"
         },
         "parameters": {
             "listContainers": "list containers",
